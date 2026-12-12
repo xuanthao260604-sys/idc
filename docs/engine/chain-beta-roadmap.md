@@ -224,3 +224,10 @@ U1b đã nghiệm thu trên code `d56c7ab`, CI `48933785768`: Ubuntu/Windows
 giữ nguyên và editor mới khớp Linux. Chi tiết source/artifact và giới hạn
 ở [báo cáo U1b](../editor/custom-card-editor.md). Dừng sau mốc này;
 U1c/U1d và W1 vẫn còn mở.
+
+Cập nhật tiếp 12/12/2026: U1c chia [U1c.1 pool/deck normal-only có pin](../editor/custom-normal-pool.md)
+(0,5 ngày công), U1c.2 nối UI/deck/trận custom opt-in (0,5–1 ngày),
+U1c.3 template/review/capability riêng (0,5–1 ngày, cần chốt thiết kế).
+Chu kỳ hiện tại chỉ U1c.1 rồi dừng; không gọi kiểm engine/adapter là
+đã kiểm browser custom gameplay. Tổng U1c vẫn dự kiến 1,5–2,5 ngày công;
+U1d audit và W1 Windows 11 desktop thực giữ phía sau, chưa bàn giao beta.
