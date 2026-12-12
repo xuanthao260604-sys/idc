@@ -276,3 +276,17 @@ Dừng sau báo cáo. Còn U1d audit toàn U1 khoảng 1 ngày công; W1 Windows
 lượng công sức, chưa gồm CI queue/phát hiện lỗi. U2 thay toàn bộ bài/hình
 bằng nội dung riêng là phần mở rộng sau; giữ catalog cũ. Chưa đóng gói
 hoặc bàn giao beta khi chưa được yêu cầu.
+
+## U1d.1 — phiên ghế cùng host, 12/12/2026
+
+[Báo cáo U1d.1](../editor/custom-session-audit.md): source `55247cf`,
+[CI 49014098279](https://github.com/xuanthao260604-sys/idc/actions/runs/49014098279)
+Windows/Ubuntu 7177 test/84 file; Linux/Windows 143 bước/130 browser
+report, runtimeExceptions=0. Tách cookie template, kiểm hai tab cùng
+browser, đổi ghế và restart; 129 facts/capability cũ giữ nguyên.
+
+Dừng sau U1d.1. U1d còn audit editor/lobby với writer ngoài phiên và
+import/restart v1/v2, khoảng 0,5–1 ngày công chưa gồm CI queue/phát hiện
+lỗi; chưa đóng toàn U1. Sau đó W1 Windows 11 desktop thực (1–3 ngày khi
+có môi trường), B1 báo cáo; U2 thay nội dung riêng vẫn là mở rộng sau.
+Chưa đóng gói hoặc bàn giao beta.
