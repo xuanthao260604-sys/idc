@@ -242,3 +242,13 @@ thiết kế), rồi U1d audit 1 ngày và W1 Windows 11 desktop thực 1–3 ng
 khi có môi trường. Không đóng gói/bàn giao beta.
 
 U1c.2 đã nghiệm thu trên code `94b1f9a`, CI `48971840005`: **7088 test/80 file**, Windows **140 bước/128 browser report**, 127 facts/capability cũ giữ nguyên và journey custom mới khớp Linux. Dừng sau phòng/deck/trận quái thường; U1c.3 thiết kế binding template/review là bước kế tiếp, rồi U1d và W1. [Báo cáo U1c.2](../editor/custom-play.md) ghi source/artifact và giới hạn; chưa đóng gói/bàn giao beta.
+
+Cập nhật U1c.3a: đã chốt [thiết kế ba mẫu Normal Spell custom](../editor/custom-template-design.md)
+rút 2/gây 800/hồi 1000, schema v2/fork không sửa v1 và policy/binding theo
+definition/revision/hash thật. Mốc này chỉ tài liệu, không bật template
+hoặc tính bằng chứng U1c.2 như test hiệu ứng custom. Dừng sau 3a.
+3b backend/gate 0,5–1 ngày và 3c UI/kiểm chứng 0,5–1 ngày: còn 1–2 ngày
+công, cập nhật từ ước lượng toàn 3 cũ 0,5–1 ngày do thêm tích hợp schema/
+fork và pin policy. Không thêm handler/luật mới. U1d audit 1 ngày, W1
+Windows 11 desktop thực 1–3 ngày khi có môi trường và B1 giữ thứ tự sau;
+chưa đóng gói/bàn giao beta.
