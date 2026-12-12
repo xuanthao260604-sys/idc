@@ -32,6 +32,9 @@ kiểm tệp UI và frame hiện có trước listen, không dùng cwd để tì
    khác thì giữ draft. Không tự gửi lại save hoặc nhận success giả. Kiểm tra lưu làm mới phiên
    sau server restart mà không tải lại trang hoặc bỏ bản nháp.
 
+Nếu tải editor ban đầu lỗi, các nút sửa/lưu vẫn khóa và có **Thử lại mở
+editor**; chưa ghi dữ liệu trước khi mở được dự án.
+
 Điều khiển dùng nút/form HTML tiêu chuẩn, Tab/Enter và focus rõ; layout
 1440 px/390 px được kiểm. Trường hợp dự án có title trùng nhau chưa có
 trình quản lý/đổi tên file toàn cục; title sửa trong chính project. Chưa
