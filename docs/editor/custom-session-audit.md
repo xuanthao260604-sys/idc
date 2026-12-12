@@ -38,7 +38,8 @@ Browser riêng dùng hai tab cùng browser context, hai cổng, hai app thật
 và input CDP qua UI chọn ghế/đầu hàng. Kiểm cookie thực của browser,
 đổi ghế hai chiều, restart template, chọn lại ghế và concede; đối chiếu
 private view normal trước/sau và snapshot sáu file tạm. Fixture chỉ được
-tạo trước mở app; không sửa state trận. Mọi dữ liệu kiểm nằm trong thư
+tạo trước mở app; không sửa state trận. HTTP fixture dùng Connection: close để không tái dùng socket Undici cũ
+qua hard restart; browser vẫn dùng kết nối/cookie thực. Mọi dữ liệu kiểm nằm trong thư
 mục tạm Unicode, không dùng project/deck cá nhân thật.
 
 Full platform thêm đúng một bước browser và một report: dự kiến 143 bước,

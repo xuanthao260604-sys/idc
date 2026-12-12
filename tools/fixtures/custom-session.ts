@@ -11,6 +11,9 @@ import {createCustomTemplateDeckStore} from '../custom-template-decks.js';
 import {templateFixture} from './custom-template.js';
 import {projectRoot} from '../project-root.js';
 import normal from './custom-normal-portable.json' with {type:'json'};
+/** Fresh HTTP connections avoid reusing an Undici idle socket after a hard restart.
+ * Browser coverage keeps the browser's actual connection/cookie behavior. */
+export function sessionFixtureFetch(url:string,init:RequestInit={}){const headers=new Headers(init.headers);headers.set('Connection','close');return fetch(url,{...init,headers});}
 export async function customSessionFixture(){
  const root=await mkdtemp(join(tmpdir(),'YGO phiên ghế Việt 雪 '));
  const paths=[join(root,'projects',normal.project.projectId,'custom-project.json')];
@@ -21,7 +24,7 @@ export async function customSessionFixture(){
  const apps:Record<string,{server:Server;url:string}>={};
  const listen=async(name:string,server:Server,port=0)=>{await new Promise<void>(r=>server.listen(port,'127.0.0.1',r));apps[name]={server,url:'http://127.0.0.1:'+(server.address() as {port:number}).port};};
  const close=async(server:Server)=>{await new Promise<void>((r,j)=>{server.close(e=>e?j(e):r());server.closeAllConnections();});};
- const start=async(name:string)=>{const url=apps[name]!.url,isTemplate=name==='template';let state=await(await fetch(url+(isTemplate?'/api/template/session':'/api/custom/state'))).json();const post=async(path:string,body:object)=>{const res=await fetch(url+(isTemplate?'/api/template/':'/api/custom/')+path,{method:'POST',headers:{'Content-Type':'application/json',[isTemplate?'X-Template-Token':'X-Custom-Token']:state.token},body:JSON.stringify({version:state.version,...body})});const data=await res.json();if(!res.ok)throw Error(JSON.stringify(data));state={...state,...data};};if(isTemplate){await post('open',{projectId:f.project.projectId});await post('compile',{projectId:f.project.projectId,projectRevision:1});await post('start',{projectId:f.project.projectId,projectRevision:1,poolSha256:f.pool.sha256,deckRevision:1,gameVersion:state.gameVersion});}else{await post('open',{projectId:normal.project.projectId});await post('start',{revision:1});}};
+ const start=async(name:string)=>{const url=apps[name]!.url,isTemplate=name==='template';let state=await(await sessionFixtureFetch(url+(isTemplate?'/api/template/session':'/api/custom/state'))).json();const post=async(path:string,body:object)=>{const res=await sessionFixtureFetch(url+(isTemplate?'/api/template/':'/api/custom/')+path,{method:'POST',headers:{'Content-Type':'application/json',[isTemplate?'X-Template-Token':'X-Custom-Token']:state.token},body:JSON.stringify({version:state.version,...body})});const data=await res.json();if(!res.ok)throw Error(JSON.stringify(data));state={...state,...data};};if(isTemplate){await post('open',{projectId:f.project.projectId});await post('compile',{projectId:f.project.projectId,projectRevision:1});await post('start',{projectId:f.project.projectId,projectRevision:1,poolSha256:f.pool.sha256,deckRevision:1,gameVersion:state.gameVersion});}else{await post('open',{projectId:normal.project.projectId});await post('start',{revision:1});}};
  const snapshot=async()=>Promise.all(paths.map(p=>readFile(p,'utf8')));
  const cleanup=async()=>{for(const a of Object.values(apps))await close(a.server);await rm(root,{recursive:true,force:true,maxRetries:5,retryDelay:100});};
  try{await listen('normal',await createCustomPlayServer(root));await listen('template',await createCustomTemplateBackend(root,projectRoot,true));await start('normal');await start('template');}catch(e){await cleanup();throw e;}
