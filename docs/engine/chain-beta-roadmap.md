@@ -233,3 +233,10 @@ Chu kỳ hiện tại chỉ U1c.1 rồi dừng; không gọi kiểm engine/adapt
 U1d audit và W1 Windows 11 desktop thực giữ phía sau, chưa bàn giao beta.
 
 U1c.1 đã nghiệm thu trên code `8336188`, CI `48939377841`: Linux/Windows **7077 test/79 file**, Windows **138 bước/127 browser report**, 127 bộ facts/capability cũ giữ nguyên. Dừng sau thư viện normal-only; U1c.2 UI/trận opt-in, U1c.3 template/review, U1d và W1 còn mở. Bằng chứng và giới hạn tại [báo cáo U1c.1](../editor/custom-normal-pool.md).
+
+Cập nhật U1c.2: [phòng custom và trận quái thường](../editor/custom-play.md)
+nối snapshot/project, deck có pin và ảnh đã verify vào UI hotseat riêng.
+Chu kỳ này chốt U1c.2 rồi dừng, chưa mở U1c.3. Bước tiếp theo cần thiết kế
+binding template/review riêng (ước lượng 0,5–1 ngày công, cập nhật theo
+thiết kế), rồi U1d audit 1 ngày và W1 Windows 11 desktop thực 1–3 ngày
+khi có môi trường. Không đóng gói/bàn giao beta.

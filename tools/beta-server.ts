@@ -13,7 +13,7 @@ import type { DuelState } from '../packages/protocol/src/duel.js';
 import type { Registry } from '../packages/engine/src/registry.js';
 
 /** Loopback hotseat beta. Seat selection is intentional local switching, not user authentication. */
-export function createBetaServer(registry: Registry, publicRoot = resolve(projectRoot, 'apps/beta/public'), testInitialState?: DuelState, deckStore: DeckStore = createDeckStore(registry)) {
+export function createBetaServer(registry: Registry, publicRoot = resolve(projectRoot, 'apps/beta/public'), testInitialState?: DuelState, deckStore: DeckStore = createDeckStore(registry), sessionCookie: 'ygo_beta'|'ygo_custom' = 'ygo_beta') {
   const newGame = (firstPlayer: 'a' | 'b' | 'random' = 'a') => createCommandAdapter(registry, createDuel(registry, {
     duelId: randomBytes(16).toString('hex'), players: [{ id: 'a', deck: [...deckStore.get('a').cards] }, { id: 'b', deck: [...deckStore.get('b').cards] }], ...(firstPlayer === 'random' ? {} : { firstPlayerId: firstPlayer }),
   }).state);
@@ -37,7 +37,7 @@ export function createBetaServer(registry: Registry, publicRoot = resolve(projec
     const origin = req.headers.origin;
     if (origin && origin !== `http://${host}`) { json(403, { error: 'Nguồn yêu cầu không hợp lệ.' }); return; }
     const url = new URL(req.url ?? '/', `http://${host}`);
-    const sid = /(?:^|;\s*)ygo_beta=([A-Za-z0-9_-]+)/.exec(req.headers.cookie ?? '')?.[1];
+    const sid = new RegExp('(?:^|;\\s*)'+sessionCookie+'=([A-Za-z0-9_-]+)').exec(req.headers.cookie ?? '')?.[1];
     const actor = sid && seats.get(sid);
     try {
       if (req.method === 'GET' && assets[url.pathname]) {
@@ -75,7 +75,7 @@ export function createBetaServer(registry: Registry, publicRoot = resolve(projec
         if (sid) seats.delete(sid);
         if (seats.size >= 32) { json(429, { error: 'Đã đủ phiên thử nghiệm; khởi động lại để xóa phiên cũ.' }); return; }
         const session = randomBytes(24).toString('base64url'); seats.set(session, parsed.data.seat);
-        res.setHeader('Set-Cookie', `ygo_beta=${session}; HttpOnly; SameSite=Strict; Path=/`);
+        res.setHeader('Set-Cookie', `${sessionCookie}=${session}; HttpOnly; SameSite=Strict; Path=/`);
         json(200, game.refreshView(parsed.data.seat, true)); return;
       }
       if (!actor) { json(401, { error: 'Hãy chọn người chơi.' }); return; }
