@@ -211,3 +211,10 @@ sau khi Chain đã nghiệm thu. U1 chia U1a schema/store, U1b UI quái thườn
 công; U1a chưa bật custom gameplay hoặc ảnh byte. Mỗi mốc dừng riêng;
 không sửa catalog official/review v6 để gán quyền custom. Sau U1 vẫn W1
 Windows 11 desktop thực; chưa đóng gói/bàn giao beta.
+
+Cập nhật 12/12/2026: [U1b editor/ảnh](../editor/custom-card-editor.md) thêm
+ứng dụng loopback riêng cho quái thường, ảnh decode thực và bundle có byte
+PNG; dùng nguyên store U1a và frame/back. Chốt U1b rồi dừng, tiếp theo
+U1c pool/deck riêng/template review và U1d audit. Không tự đưa bài draft
+vào game hoặc đổi capability Chain official; sau U1 vẫn W1 Windows 11
+thực, chưa đóng gói/bàn giao beta.

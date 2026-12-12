@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "ygo-custom-project",
+  "project": {
+    "schemaVersion": 1,
+    "projectId": "fb5c453f-5c5e-44d1-a175-a250ca6cdbb1",
+    "revision": 1,
+    "retiredIds": [],
+    "title": "Fixture portable từ Linux",
+    "cards": [
+      {
+        "id": "custom:f42e76b9-c161-40da-ab3f-813134f758ba",
+        "origin": "custom",
+        "kind": "normal-monster",
+        "revision": 1,
+        "name": "Quái fixture tự tạo",
+        "text": "Chỉ là dữ liệu kiểm thử editor; chưa thuộc pool game.",
+        "attribute": "LIGHT",
+        "race": "Dragon",
+        "level": 4,
+        "attack": 1800,
+        "defense": 1200,
+        "artwork": {
+          "assetId": "c115a200-b5e0-5b6d-88a8-4ceece440593",
+          "rights": "owned"
+        }
+      }
+    ],
+    "assets": [
+      {
+        "id": "c115a200-b5e0-5b6d-88a8-4ceece440593",
+        "mime": "image/png",
+        "sha256": "c115a200b5e07b6dd8a84ceece44059314397578f05d4fef2ce39484b0013e27",
+        "bytes": 95,
+        "width": 8,
+        "height": 6
+      }
+    ]
+  },
+  "images": [
+    {
+      "sha256": "c115a200b5e07b6dd8a84ceece44059314397578f05d4fef2ce39484b0013e27",
+      "data": "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEUlEQVQI12PY3RGKFTEMpAQAfoBMgf0VpmIAAAAASUVORK5CYII="
+    }
+  ]
+}
