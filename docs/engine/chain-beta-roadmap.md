@@ -218,3 +218,9 @@ PNG; dùng nguyên store U1a và frame/back. Chốt U1b rồi dừng, tiếp the
 U1c pool/deck riêng/template review và U1d audit. Không tự đưa bài draft
 vào game hoặc đổi capability Chain official; sau U1 vẫn W1 Windows 11
 thực, chưa đóng gói/bàn giao beta.
+
+U1b đã nghiệm thu trên code `d56c7ab`, CI `48933785768`: Ubuntu/Windows
+7032 test/78 file; Windows 138 bước/127 browser report, 126 bộ facts cũ
+giữ nguyên và editor mới khớp Linux. Chi tiết source/artifact và giới hạn
+ở [báo cáo U1b](../editor/custom-card-editor.md). Dừng sau mốc này;
+U1c/U1d và W1 vẫn còn mở.

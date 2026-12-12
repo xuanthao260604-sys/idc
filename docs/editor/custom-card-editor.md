@@ -10,8 +10,10 @@ Cài dependency theo lockfile (`npm ci`), rồi `npm run editor`.
 Mặc định mở trên máy này ở `http://127.0.0.1:3001`; `YGO_EDITOR_PORT`
 đổi cổng 1–65535, `YGO_EDITOR_DIR` là thư mục dữ liệu cấu hình khi startup.
 Mặc định `.ygo-local/editor` tách khỏi `.ygo-local/decks` và Git bỏ qua.
-Đây là server loopback local, không phải dịch vụ online/auth. Editor CLI
-kiểm tệp UI và frame hiện có trước listen, không dùng cwd để tìm assets.
+Sao lưu cả thư mục editor hoặc dùng bundle đã xuất; chỉ copy project JSON
+không mang theo byte ảnh. Đây là server loopback local, không phải dịch vụ
+online/auth. Editor CLI kiểm tệp UI và frame hiện có trước listen,
+không dùng cwd để tìm assets.
 
 1. Tạo dự án/lá mới; sửa tên, thuộc tính, race, sao, ATK/DEF và mô tả.
    Tên/mô tả là text, không HTML/script hoặc mô tả hiệu ứng được thực thi.
@@ -53,7 +55,7 @@ rỗng nếu file bị xóa ngoài editor. Restart đọc dự án/ảnh từ di
 `sharp@0.35.6` được pin cùng các binary platform trong package-lock, chạy
 Node 24 trên Linux/Windows CI. Mỗi ảnh nguồn tối đa 8 MiB, cạnh 8192 và
 16*1024*1024 pixel, PNG/JPEG/WebP tĩnh. Kiểm format từ decoder thay vì đuôi
-file/MIME khai báo; reject SVG/GIF, ảnh động, truncated/corrupt và quá
+file/MIME khai báo; reject SVG/GIF, WebP nhiều frame, truncated/corrupt và quá
 pixel. Decode pixel thật, xoay EXIF rồi xuất PNG bỏ metadata nguồn; PNG
 kết quả vẫn tối đa 8 MiB. Không tải ảnh từ URL hoặc đọc path do client gửi.
 
@@ -88,7 +90,83 @@ là U1a; token không được công bố là auth cho nhiều người chơi qu
 
 ## Kiểm chứng và điểm dừng
 
-Đang chốt regression và CI/artifact đúng source; chưa nghiệm thu U1b.
+**U1b đạt trong phạm vi editor quái thường và ảnh thật nêu trên.**
+Chưa có gameplay custom, template activation hoặc thay toàn bộ nội dung U2.
+Code `d56c7abdaca8da505012d592842c5b47b2dc0864` tại [CI 48933785768](https://github.com/xuanthao260604-sys/idc/actions/runs/48933785768), attempt 1.
+Ubuntu job `150502133460`, Windows job `150502133170` completed/success;
+đã đọc log checkout khớp SHA ở cả hai job. Ubuntu đạt **7032/7032 test/78
+file**, typecheck, cards:check/build, vanilla/mixed smoke. Local đạt cùng
+**7032/7032 test/78 file**, typecheck/build, cards:check và hai smoke.
+UI bootstrap retry là sửa JS/HTML; bộ unit/HTTP local và targeted 25 ca
+không đổi sau sửa đó, browser cuối đã chạy toàn luồng với source sửa.
+
+25 ca mới kiểm decode PNG/JPEG/WebP, EXIF rotation/metadata stripping,
+dedup/cache hash, truncated/false metadata, pixel/byte limit, GIF/WebP
+animated rejection, bundle portable/invalid/missing/duplicate images,
+HTTP token/Origin/Host/UUID/path guards, no auto-save, IO/restart corruption
+và missing project reload. Fixture PNG/bundle được tạo từ Linux, cả
+Windows/Linux đọc/export giữ đúng byte PNG đó. 43 ca U1a giữ nguyên; tổng
+77 suite cũ giữ số ca, 163 migration/142 golden giữ nguyên, không tái sinh.
+
+Một journey browser mới `tools/custom-card-editor-browser.mjs` chạy CLI
+Node thật ba lần trên cwd/path Unicode, DOM/UI/HTTP thật, 1440/390 px.
+Cả Linux và Windows kiểm CRUD, ảnh JPEG decode/normalize/preview, bỏ rồi
+đính lại ảnh không tự Save, filter/new card, text không thành HTML,
+boot-read failure/retry, save mất phản hồi, save offline/409, cancel giữ
+draft, xuất file download có byte PNG, nhập lỗi/cancel/foreign project,
+revision local, restart và draft giữ qua server restart rồi kiểm/lưu,
+Ctrl+A/nhập text/Enter và file deck cạnh bên. CLI restart đầu có reload
+trang; restart thứ hai giữ nguyên trang/draft và làm mới phiên qua nút
+Kiểm tra lưu. Writer cạnh bên trong ca conflict được mô phỏng qua HTTP,
+không gọi là hai cửa sổ UI riêng. Toàn suite có kiểm hai store filesystem.
+Một report chứa hai viewport; không tính thành hai journey/report.
+
+Artifact `windows-validation-48933785768-1`, ID `16601025027`;
+ZIP SHA-256 khớp metadata GitHub:
+`71ffd2566ee7d2d9d0721cffdd535d9cefd2a31bc1298cb94d59725eaf0678fe`.
+Report `2026-12-12T05-00-36-108Z-7856/report.json`.
+Windows win32/x64, OS 10.0.26100, Node 24.19.0,
+npm 11.17.0, Edg/158.0.4370.61: **7032/7032 test/78 file,
+138/138 bước, 127/127 browser report**, runtimeExceptions=0.
+Thêm editor JS syntax và một editor browser vào 136 bước cũ; không bỏ
+mode game nào hoặc tăng timeout workflow 30 phút.
+
+Đã đọc đủ 138 raw step log, đối chiếu mọi JSON browser/report/expected
+count/platform/version/exception. So baseline U1a source `7c3fd60`,
+artifact `windows-validation-45779409222-1`: giữ đủ 136 bước và 126 browser
+facts cũ khi bỏ riêng browserVersion; capabilities.log nguyên byte.
+Baseline là ZIP đã lưu từ U1a, hash khớp metadata đã lưu ngày 26/11
+(metadata đó ghi hạn 10/12); không tuyên bố vừa tải lại artifact hết kỳ
+retention. Một report editor mới Windows khớp Linux khi bỏ platform/
+browserVersion, gồm mọi flag, hai viewport và project revision cuối 3.
+Không ghép bằng chứng từ source trước bản sửa bootstrap.
+
+Chu kỳ U1b chạy full unit/HTTP, 25 ca mới và editor browser trên Linux,
+không chạy lại bộ 138 bước tổng hợp Linux. 126 mode cũ chạy đầy đủ trong
+Windows CI. Không lấy số bước Windows điền thay Linux hoặc dùng report
+cũ làm bằng chứng UI mới. Ảnh/screenshot minh họa dùng swatch fixture tự
+tạo, không bịa dữ liệu bài official hoặc ảnh người dùng.
+
+Hash cuối xác nhận code engine/protocol/beta UI/server, U1a, test cũ,
+dữ liệu/review/evidence, deck nguồn, frame/back/hình cũ và golden nguyên
+byte so `a20d846`. Chỉ thêm editor/asset/server/CLI/browser/test/fixture,
+script+dependency sharp khóa phiên bản, hai mode validation và tài liệu.
+Mọi package-lock entry cũ giữ nguyên; không nâng dependency cũ.
+Capability vẫn 112 định nghĩa/95 quái thường/17 hiệu ứng/13 scope; chưa
+đếm card draft như card đã triển khai. Không sửa assertion cũ hoặc review.
+
+Lúc kiểm driver đã dùng raw HTTP cho Host guard (fetch tự đặt Host),
+phân biệt lỗi driver Enter với UI, và sửa UI giữ lá đang chọn sau Save.
+Bootstrap lỗi đã được tái hiện bằng browser rồi sửa disable/retry, không
+bỏ ca lỗi. Commit chốt sau CI chỉ tài liệu [skip ci]; evidence code thuộc
+`d56c7ab`.
+
+Dừng sau U1b. U1c tiếp theo: pool/deck custom riêng, capability và binding
+mẫu hiệu ứng theo definition/revision thật trước khi cho gameplay; U1d
+audit còn mở. Cache ảnh orphan chưa tự GC và chưa có crop/undo nhiều bước
+như đã ghi rõ; không xóa shared cache hoặc dữ liệu cũ để che giới hạn.
+Sau U1 vẫn W1 Windows 11 desktop thực, windows11DesktopVerified=false.
+Chưa đóng gói hoặc bàn giao beta.
 
 Sau U1b dừng báo cáo. U1c tiếp theo là pool/deck custom riêng và binding
 mẫu hiệu ứng/review/capability theo definition thực; U1d audit U1. Bài
