@@ -13,7 +13,7 @@ import type { DuelState } from '../packages/protocol/src/duel.js';
 import type { Registry } from '../packages/engine/src/registry.js';
 
 /** Loopback hotseat beta. Seat selection is intentional local switching, not user authentication. */
-export function createBetaServer(registry: Registry, publicRoot = resolve(projectRoot, 'apps/beta/public'), testInitialState?: DuelState, deckStore: DeckStore = createDeckStore(registry), sessionCookie: 'ygo_beta'|'ygo_custom' = 'ygo_beta') {
+export function createBetaServer(registry: Registry, publicRoot = resolve(projectRoot, 'apps/beta/public'), testInitialState?: DuelState, deckStore: DeckStore = createDeckStore(registry), sessionCookie: 'ygo_beta'|'ygo_custom'|'ygo_template' = 'ygo_beta') {
   const newGame = (firstPlayer: 'a' | 'b' | 'random' = 'a') => createCommandAdapter(registry, createDuel(registry, {
     duelId: randomBytes(16).toString('hex'), players: [{ id: 'a', deck: [...deckStore.get('a').cards] }, { id: 'b', deck: [...deckStore.get('b').cards] }], ...(firstPlayer === 'random' ? {} : { firstPlayerId: firstPlayer }),
   }).state);
