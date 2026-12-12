@@ -106,7 +106,71 @@ Mất phản hồi sau rename cần đọc lại file, không suy ra save thất
 
 ## Kiểm chứng
 
-Đang chốt kiểm thử và CI/artifact đúng source; chưa nghiệm thu U1c.1.
+**U1c.1 đạt trong phạm vi thư viện pool/deck normal-only. U1c tổng thể
+chưa hoàn tất; chưa có UI custom gameplay hoặc template hiệu ứng.**
+Code `8336188162a56c0856c51a9fbc183c5ce229d5f0` tại [CI 48939377841](https://github.com/xuanthao260604-sys/idc/actions/runs/48939377841), attempt 1.
+Ubuntu job `150520344095`, Windows job `150520344408` completed/success;
+đã đọc log checkout khớp source ở cả hai job.
+Local, Ubuntu CI và Windows CI đạt **7077/7077 test trong 79 file**,
+gồm 45 ca mới `tools/custom-normal-pool.test.ts`; 78 suite cũ giữ nguyên
+số ca. Typecheck, data/build, vanilla và mixed smoke đạt.
+
+45 ca gồm constructor/namespace/status riêng, cấm giả official/effect/
+handler/verification/passcode, tên chuẩn trùng, owned copy/freeze và hash
+đổi dù giữ card revision, metadata ảnh, pin cũ/ID ngoài pool/copy/deck size,
+63 lá không áp trần 60; import/export/reopen Unicode/BOM, hai deck commit
+cùng lần, caller mutation, queue/revision/lock/competing store, file sửa
+ngoài giữ revision, IO/mất file/corrupt JSON-UTF8, overflow và pool đổi.
+Fixture project Unicode/hai deck do Linux xuất sẵn được Windows đọc đúng
+pool hash và cả 80 pin, export khớp cấu trúc/nội dung JSON; không so raw
+whitespace hoặc tái sinh fixture.
+Deck/project sentinel cạnh bên giữ nguyên; test không truy cập dữ liệu
+người dùng thật. Metadata ảnh trong ca pool không được gọi là ảnh đã verify.
+
+Hai ca engine bắt đầu từ createDuel nguyên vẹn, luân phiên A/B đi trước,
+LP 8000 và board trống; deck/seed đầu vào tái lập. Draw/phase/Summon/quota,
+chuyển lượt 1–3, direct attack trừ đúng ATK và concede bằng lệnh thật,
+không sửa board/state giữa hành trình; kiểm invariant và input không đổi.
+Hai ca adapter Set từ handle, từ chối handle tay đối thủ, ẩn definition
+bài úp với đối thủ và retry receipt không làm thêm lần. Một ca giữ state
+cũ khi registry đổi, dù source card revision không đổi. Đây là API
+engine/adapter, không tính thành browser hoặc hành trình UI custom.
+
+Artifact `windows-validation-48939377841-1`, ID `16602598820`;
+ZIP SHA-256 khớp metadata GitHub:
+`50b4b0633c4e11ae0c98b8006a9f9b10474391f27fe2aa93a37dbabe6221a3f2`.
+Report `2026-12-12T06-02-34-688Z-4820/report.json`.
+Windows win32/x64, OS 10.0.26100, Node 24.19.0,
+npm 11.17.0, Edg/158.0.4370.61: **138/138 bước, 127/127 browser report**,
+runtimeExceptions=0. Đã đọc đủ 138 raw step log, kiểm status/exit code và
+mọi JSON browser khớp report/count/platform/version/exception. Baseline
+U1b code `d56c7ab`, artifact `windows-validation-48933785768-1` lưu tại
+chu kỳ trước, ZIP cũng khớp metadata/hash đã lưu: giữ đúng 138 step ID/
+thứ tự và toàn bộ 127 bộ browser facts khi bỏ riêng browserVersion;
+capabilities.log nguyên byte. Không thêm browser mode hoặc sửa timeout.
+
+Chu kỳ này không chạy lại 138 bước tổng hợp Linux; local Linux chạy full
+unit/engine/adapter và typecheck/data/build/smoke. Windows chạy đủ bộ
+browser official/editor U1b, không gọi đó là kiểm UI gameplay custom mới.
+Không lấy Windows CI thay bằng chứng Windows 11 desktop thực.
+
+Hash mọi file tracked trước mốc xác nhận engine/protocol/runtime/beta UI,
+editor/project/assets U1a/U1b, tests/golden cũ, dữ liệu/review/evidence,
+hình/frame/back, deck nguồn, package/lockfile và workflow nguyên byte so
+`35e6cdc`. README/roadmap chỉ nối thêm. Chỉ thêm hai module, một file 45
+ca test, fixture portable và tài liệu; không đổi dữ liệu hoặc assertion
+cũ để cho test qua.
+Official capability vẫn 112 định nghĩa/95 quái thường/17 hiệu ứng/13 scope;
+không cộng fixture custom vào báo cáo official. Commit chốt sau CI chỉ
+tài liệu [skip ci]; evidence code thuộc `8336188`.
+
+Lúc viết đã sửa kiểu literal format và kiểu union TypeScript; driver
+hành trình ban đầu thiếu request chuyển End sang Draw nên assert lượt
+không đúng, đã sửa driver để gửi bước thật; không sửa engine/luật.
+Dừng sau U1c.1. Tiếp theo U1c.2 là UI/deck/trận normal-only opt-in và
+ảnh đã verify; U1c.3 cần hợp đồng template/review riêng, U1d audit còn mở.
+W1 Windows 11 desktop thực còn mở, windows11DesktopVerified=false.
+Chưa đóng gói hoặc bàn giao beta.
 
 U1c.1 kiểm qua API thư viện, engine và adapter, không phải browser/UI
 custom gameplay. Bộ browser hiện có vẫn là regression game official và
