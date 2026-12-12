@@ -68,7 +68,61 @@ UI/nhường quyền, đúng delta deck/LP và
 project/deck. Các fixture chỉ dùng tạo nguồn trước khi mở CLI; không sửa
 state trận để đạt kết quả. Full platform thêm hai bước và một report.
 
-Bằng chứng Linux/Windows cùng source và đối chiếu artifact sẽ được ghi
-sau khi run hoàn tất. Chưa chốt mốc bằng riêng việc có UI hoặc cấu hình CI.
+Bằng chứng hoàn tất và giới hạn được ghi ở phần chốt bên dưới.
 Windows 11 desktop thực vẫn chưa kiểm. U1d audit toàn U1 còn ở sau;
 chưa đóng gói hoặc bàn giao beta.
+
+## Bằng chứng đã chốt ngày 12/12/2026
+
+Source cuối `c7dee686d9d89c31d092563924fc122144d474e6`, kế thừa product code `de12d8c` và backend
+`488abb1`. Commit cuối siết browser bắt buộc cả A/B dùng đủ ba mẫu qua
+ít nhất ba lượt tự nhiên; không thay engine, policy, store hoặc luật.
+
+[Windows/Ubuntu CI 49008067191](https://github.com/xuanthao260604-sys/idc/actions/runs/49008067191)
+đều success trên đúng source này. Đã đọc raw log hai job, metadata và
+toàn bộ ZIP artifact Windows, không chỉ nhìn badge. Local, Ubuntu CI và
+Windows đạt **7173 test trong 83 file**; thêm đúng 5 integration test,
+82 suite cũ giữ số ca. Typecheck/build/card checks/smoke đều đạt.
+
+Local Linux và Windows đạt **142/142 bước, 129/129 browser report**,
+runtimeExceptions=0. Report xưởng mới xác nhận cả hai ghế, ba mẫu, Set,
+nhường quyền, delta deck/LP, ít nhất ba lượt tự nhiên, quyền riêng tư bài
+úp, bundle/ảnh thật, import cancel/apply, mất phản hồi và giữ nháp mới
+hơn, Enter, 1440/390 px, snapshot trận và restart project/deck. Các cờ
+Windows/Linux của report xưởng mới giống nhau khi bỏ platform và
+browserVersion. Đối chiếu các report cũ giữa hai hệ điều hành còn bỏ
+trường browser (Chromium/Microsoft Edge); không bỏ field hành vi.
+
+Local platform bắt đầu lúc 18:06 UTC, trước commit harness cuối; product
+code và unit test không đổi giữa `de12d8c`/`c7dee68`, harness cuối được
+commit trước bước browser. CI checkout nguyên source cuối ở trên.
+
+| Bằng chứng Windows | Giá trị |
+| --- | --- |
+| Artifact | `windows-validation-49008067191-1` |
+| Artifact ID | `16631832964` |
+| ZIP SHA-256 | `c1c8f822ca0e3f7ae76078b4bb07f3f173faee290bd49ad05974e2f666ce26f3` |
+| Report trong ZIP | `2026-12-12T18-08-53-211Z-8748/report.json` |
+| Môi trường | win32/x64, OS 10.0.26100, Node 24.19.0, npm 11.17.0 |
+| Browser | Edg/158.0.4370.61 |
+| Windows 11 desktop thực | `windows11DesktopVerified=false` |
+
+Đối chiếu baseline U1c.3b CI `48987032569`, source `488abb1`: đủ
+**128 report cũ giữ facts** khi bỏ riêng browserVersion; capability log
+giữ nguyên byte. Hai bước thêm là syntax xưởng và browser xưởng; thứ tự
+140 bước cũ giữ nguyên. Fixture project/deck/binding Linux → Windows
+vẫn khớp trong suite v2 đã có. Không sửa golden hoặc nới assertion cũ.
+
+Capability official vẫn 112 định nghĩa, 95 quái thường, 17 hiệu ứng/13
+scope; trạng thái dữ liệu nhập vẫn 95 verified/17 historical pending.
+Không cộng ba mẫu custom vào số hiệu ứng official. Snapshot kiểm hash
+giữ nguyên engine, dữ liệu/review/evidence, store v1/v2/policy, fixture,
+ảnh/khung/mặt sau, lockfile, workflow và mọi test cũ. Existing shared UI
+chỉ thêm nhãn custom tùy chọn; fallback normal cũ giữ nguyên.
+
+**U1c.3c và U1c.3 đạt trong phạm vi ba mẫu đóng này.** Dừng sau báo cáo;
+U1d audit toàn U1 còn khoảng 1 ngày công, gồm kiểm phiên ghế khi mở
+đồng thời các app local; mốc này kiểm từng CLI riêng. Sau U1 vẫn W1 kiểm Windows 11
+desktop thực (ước lượng 1–3 ngày khi có môi trường), rồi B1 báo cáo. Bộ
+tạo bài riêng đã có phạm vi U1; U2 thay toàn bộ bài/hình bằng nội dung
+riêng là mở rộng sau, không xóa catalog cũ. Chưa đóng gói/bàn giao beta.

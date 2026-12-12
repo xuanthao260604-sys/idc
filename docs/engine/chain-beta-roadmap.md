@@ -260,3 +260,19 @@ dừng; 3c UI/editor/preview/game và browser còn khoảng 0,5–1 ngày công,
 rồi U1d audit và W1 Windows 11 desktop thực. Chưa đóng gói/bàn giao beta.
 
 U1c.3b đã nghiệm thu trên code `488abb1`, CI `48987032569`: **7168 test/82 file**, thêm 80 ca backend/engine, Windows giữ **140 bước/128 browser report** và 128 facts/capability cũ. Schema/fork/policy/binding/deck/API v2 đạt; chưa nối UI. Dừng sau 3b; tiếp theo 3c UI/kiểm chứng khoảng 0,5–1 ngày công, rồi U1d và W1. [Báo cáo U1c.3b](../editor/custom-template-backend.md) ghi source/artifact và giới hạn; chưa đóng gói/bàn giao beta.
+
+## Mốc U1c.3c đã chốt — 12/12/2026
+
+[Xưởng ba mẫu Phép](../editor/custom-template-workshop.md) hoàn tất trên
+source `c7dee68`, [Windows/Ubuntu CI 49008067191](https://github.com/xuanthao260604-sys/idc/actions/runs/49008067191)
+7173 test/83 file; Linux/Windows 142 bước/129 browser report,
+runtimeExceptions=0. Editor/fork v2, ba mẫu đóng, ảnh thật, import/export,
+nháp/lost-save, pin deck và gameplay hai ghế qua ít nhất ba lượt đã kiểm.
+128 report cũ/capability và dữ liệu/review/khung/mặt sau/deck được giữ.
+U1c.3 đóng trong scope này, không mở Chain mới hoặc hiệu ứng tùy ý.
+
+Dừng sau báo cáo. Còn U1d audit toàn U1 khoảng 1 ngày công; W1 Windows
+11 desktop thực 1–3 ngày khi có môi trường, rồi B1 báo cáo. Đây là ước
+lượng công sức, chưa gồm CI queue/phát hiện lỗi. U2 thay toàn bộ bài/hình
+bằng nội dung riêng là phần mở rộng sau; giữ catalog cũ. Chưa đóng gói
+hoặc bàn giao beta khi chưa được yêu cầu.
