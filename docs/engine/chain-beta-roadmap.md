@@ -240,3 +240,5 @@ Chu kỳ này chốt U1c.2 rồi dừng, chưa mở U1c.3. Bước tiếp theo c
 binding template/review riêng (ước lượng 0,5–1 ngày công, cập nhật theo
 thiết kế), rồi U1d audit 1 ngày và W1 Windows 11 desktop thực 1–3 ngày
 khi có môi trường. Không đóng gói/bàn giao beta.
+
+U1c.2 đã nghiệm thu trên code `94b1f9a`, CI `48971840005`: **7088 test/80 file**, Windows **140 bước/128 browser report**, 127 facts/capability cũ giữ nguyên và journey custom mới khớp Linux. Dừng sau phòng/deck/trận quái thường; U1c.3 thiết kế binding template/review là bước kế tiếp, rồi U1d và W1. [Báo cáo U1c.2](../editor/custom-play.md) ghi source/artifact và giới hạn; chưa đóng gói/bàn giao beta.
