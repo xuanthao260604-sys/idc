@@ -770,7 +770,7 @@ $('new-game-form').addEventListener('submit', async e => {
   } catch (error) { $('new-game-error').textContent = 'Chưa xác nhận tạo trận mới. Dùng Kiểm tra bàn đấu nếu chưa rõ kết quả. ' + error.message; }
   finally { busy = false; for (const c of $('new-game-form').elements) c.disabled = false; render(); }
 });
-(async () => { try { const data = await api('/api/catalog'); data.cards.forEach(c => catalog.set(c.id, c)); deckRules = data.deckRules; $('catalog-count').textContent = `${catalog.size} loại bài thử nghiệm`; if (data.customMode) { $('deck-builder').hidden = true; document.querySelector('.eyebrow').textContent = 'CUSTOM · QUÁI THƯỜNG'; document.querySelector('.badge').textContent = 'CUSTOM · CÙNG MÁY'; const link = node('a', 'Phòng custom'); link.href = '/'; document.querySelector('.session').append(link); } handoff(); } catch (e) { $('status').textContent = e.message; } })();
+(async () => { try { const data = await api('/api/catalog'); data.cards.forEach(c => catalog.set(c.id, c)); deckRules = data.deckRules; $('catalog-count').textContent = `${catalog.size} loại bài thử nghiệm`; if (data.customMode) { $('deck-builder').hidden = true; document.querySelector('.eyebrow').textContent = data.customMode.label ?? 'CUSTOM · QUÁI THƯỜNG'; document.querySelector('.badge').textContent = 'CUSTOM · CÙNG MÁY'; const link = node('a', 'Phòng custom'); link.href = '/'; document.querySelector('.session').append(link); } handoff(); } catch (e) { $('status').textContent = e.message; } })();
 
 function draftIssues() {
   if (!deckDraft) return [];
