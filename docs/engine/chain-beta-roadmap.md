@@ -252,3 +252,9 @@ công, cập nhật từ ước lượng toàn 3 cũ 0,5–1 ngày do thêm tíc
 fork và pin policy. Không thêm handler/luật mới. U1d audit 1 ngày, W1
 Windows 11 desktop thực 1–3 ngày khi có môi trường và B1 giữ thứ tự sau;
 chưa đóng gói/bàn giao beta.
+
+Cập nhật U1c.3b: [backend project/template v2](../editor/custom-template-backend.md)
+thêm store/fork giữ v1, catalogue/gate/compiler/binding và deck/API riêng.
+Chỉ backend programmatic, chưa đưa ba mẫu vào UI hiện tại. Chốt 3b rồi
+dừng; 3c UI/editor/preview/game và browser còn khoảng 0,5–1 ngày công,
+rồi U1d audit và W1 Windows 11 desktop thực. Chưa đóng gói/bàn giao beta.

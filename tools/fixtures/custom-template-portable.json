@@ -1,0 +1,741 @@
+{
+  "generatedOnPlatform": "linux",
+  "project": {
+    "schemaVersion": 2,
+    "projectId": "70000000-0000-4000-8000-000000000001",
+    "revision": 1,
+    "retiredIds": [],
+    "title": "Fixture template v2 Việt 雪",
+    "cards": [
+      {
+        "id": "custom:60000000-0000-4000-8000-000000000001",
+        "origin": "custom",
+        "name": "Fixture portable 雪 1",
+        "text": "Fixture tự tạo xuất trên Linux; không phải dữ liệu official hoặc hiệu ứng.",
+        "kind": "normal-monster",
+        "attribute": "LIGHT",
+        "race": "Dragon",
+        "level": 4,
+        "attack": 1500,
+        "defense": 1000,
+        "revision": 1
+      },
+      {
+        "id": "custom:60000000-0000-4000-8000-000000000002",
+        "origin": "custom",
+        "name": "Fixture portable 雪 2",
+        "text": "Fixture tự tạo xuất trên Linux; không phải dữ liệu official hoặc hiệu ứng.",
+        "kind": "normal-monster",
+        "attribute": "LIGHT",
+        "race": "Dragon",
+        "level": 4,
+        "attack": 1501,
+        "defense": 1001,
+        "revision": 1
+      },
+      {
+        "id": "custom:60000000-0000-4000-8000-000000000003",
+        "origin": "custom",
+        "name": "Fixture portable 雪 3",
+        "text": "Fixture tự tạo xuất trên Linux; không phải dữ liệu official hoặc hiệu ứng.",
+        "kind": "normal-monster",
+        "attribute": "LIGHT",
+        "race": "Dragon",
+        "level": 4,
+        "attack": 1502,
+        "defense": 1002,
+        "revision": 1
+      },
+      {
+        "id": "custom:60000000-0000-4000-8000-000000000004",
+        "origin": "custom",
+        "name": "Fixture portable 雪 4",
+        "text": "Fixture tự tạo xuất trên Linux; không phải dữ liệu official hoặc hiệu ứng.",
+        "kind": "normal-monster",
+        "attribute": "LIGHT",
+        "race": "Dragon",
+        "level": 4,
+        "attack": 1503,
+        "defense": 1003,
+        "revision": 1
+      },
+      {
+        "id": "custom:60000000-0000-4000-8000-000000000005",
+        "origin": "custom",
+        "name": "Fixture portable 雪 5",
+        "text": "Fixture tự tạo xuất trên Linux; không phải dữ liệu official hoặc hiệu ứng.",
+        "kind": "normal-monster",
+        "attribute": "LIGHT",
+        "race": "Dragon",
+        "level": 4,
+        "attack": 1504,
+        "defense": 1004,
+        "revision": 1
+      },
+      {
+        "id": "custom:60000000-0000-4000-8000-000000000006",
+        "origin": "custom",
+        "name": "Fixture portable 雪 6",
+        "text": "Fixture tự tạo xuất trên Linux; không phải dữ liệu official hoặc hiệu ứng.",
+        "kind": "normal-monster",
+        "attribute": "LIGHT",
+        "race": "Dragon",
+        "level": 4,
+        "attack": 1505,
+        "defense": 1005,
+        "revision": 1
+      },
+      {
+        "id": "custom:60000000-0000-4000-8000-000000000007",
+        "origin": "custom",
+        "name": "Fixture portable 雪 7",
+        "text": "Fixture tự tạo xuất trên Linux; không phải dữ liệu official hoặc hiệu ứng.",
+        "kind": "normal-monster",
+        "attribute": "LIGHT",
+        "race": "Dragon",
+        "level": 4,
+        "attack": 1506,
+        "defense": 1006,
+        "revision": 1
+      },
+      {
+        "id": "custom:60000000-0000-4000-8000-000000000008",
+        "origin": "custom",
+        "name": "Fixture portable 雪 8",
+        "text": "Fixture tự tạo xuất trên Linux; không phải dữ liệu official hoặc hiệu ứng.",
+        "kind": "normal-monster",
+        "attribute": "LIGHT",
+        "race": "Dragon",
+        "level": 4,
+        "attack": 1507,
+        "defense": 1007,
+        "revision": 1
+      },
+      {
+        "id": "custom:60000000-0000-4000-8000-000000000009",
+        "origin": "custom",
+        "name": "Fixture portable 雪 9",
+        "text": "Fixture tự tạo xuất trên Linux; không phải dữ liệu official hoặc hiệu ứng.",
+        "kind": "normal-monster",
+        "attribute": "LIGHT",
+        "race": "Dragon",
+        "level": 4,
+        "attack": 1508,
+        "defense": 1008,
+        "revision": 1
+      },
+      {
+        "id": "custom:60000000-0000-4000-8000-000000000010",
+        "origin": "custom",
+        "name": "Fixture portable 雪 10",
+        "text": "Fixture tự tạo xuất trên Linux; không phải dữ liệu official hoặc hiệu ứng.",
+        "kind": "normal-monster",
+        "attribute": "LIGHT",
+        "race": "Dragon",
+        "level": 4,
+        "attack": 1509,
+        "defense": 1009,
+        "revision": 1
+      },
+      {
+        "id": "custom:60000000-0000-4000-8000-000000000011",
+        "origin": "custom",
+        "name": "Fixture portable 雪 11",
+        "text": "Fixture tự tạo xuất trên Linux; không phải dữ liệu official hoặc hiệu ứng.",
+        "kind": "normal-monster",
+        "attribute": "LIGHT",
+        "race": "Dragon",
+        "level": 4,
+        "attack": 1510,
+        "defense": 1010,
+        "revision": 1
+      },
+      {
+        "id": "custom:60000000-0000-4000-8000-000000000012",
+        "origin": "custom",
+        "name": "Fixture portable 雪 12",
+        "text": "Fixture tự tạo xuất trên Linux; không phải dữ liệu official hoặc hiệu ứng.",
+        "kind": "normal-monster",
+        "attribute": "LIGHT",
+        "race": "Dragon",
+        "level": 4,
+        "attack": 1511,
+        "defense": 1011,
+        "revision": 1
+      },
+      {
+        "id": "custom:60000000-0000-4000-8000-000000000013",
+        "origin": "custom",
+        "name": "Fixture portable 雪 13",
+        "text": "Fixture tự tạo xuất trên Linux; không phải dữ liệu official hoặc hiệu ứng.",
+        "kind": "normal-monster",
+        "attribute": "LIGHT",
+        "race": "Dragon",
+        "level": 4,
+        "attack": 1512,
+        "defense": 1012,
+        "revision": 1
+      },
+      {
+        "id": "custom:60000000-0000-4000-8000-000000000014",
+        "origin": "custom",
+        "name": "Fixture portable 雪 14",
+        "text": "Fixture tự tạo xuất trên Linux; không phải dữ liệu official hoặc hiệu ứng.",
+        "kind": "normal-monster",
+        "attribute": "LIGHT",
+        "race": "Dragon",
+        "level": 4,
+        "attack": 1513,
+        "defense": 1013,
+        "revision": 1
+      },
+      {
+        "id": "custom:60000000-0000-4000-8000-000000000015",
+        "origin": "custom",
+        "name": "Fixture template 0",
+        "text": "Chỉ là dữ liệu kiểm thử tự tạo, không phải bài official.",
+        "kind": "spell",
+        "subtype": "normal",
+        "template": {
+          "id": "draw-two",
+          "revision": 1
+        },
+        "revision": 1
+      },
+      {
+        "id": "custom:60000000-0000-4000-8000-000000000016",
+        "origin": "custom",
+        "name": "Fixture template 1",
+        "text": "Chỉ là dữ liệu kiểm thử tự tạo, không phải bài official.",
+        "kind": "spell",
+        "subtype": "normal",
+        "template": {
+          "id": "damage-800",
+          "revision": 1
+        },
+        "revision": 1
+      },
+      {
+        "id": "custom:60000000-0000-4000-8000-000000000017",
+        "origin": "custom",
+        "name": "Fixture template 2",
+        "text": "Chỉ là dữ liệu kiểm thử tự tạo, không phải bài official.",
+        "kind": "spell",
+        "subtype": "normal",
+        "template": {
+          "id": "gain-1000",
+          "revision": 1
+        },
+        "revision": 1
+      }
+    ],
+    "assets": []
+  },
+  "poolSha256": "c82afa9a7541658c41df3dce4649794bd49437b13f72e5b2338979039b11af46",
+  "policySha256": "1052fe0db46e354757602b7817d5cddb7b3350636e66e6552a8ef01cc8c9efbb",
+  "deckFile": {
+    "schemaVersion": 2,
+    "kind": "idc-custom-template-decks",
+    "format": {
+      "id": "idc-custom-basic-spells-v1",
+      "revision": 1
+    },
+    "pool": {
+      "projectId": "70000000-0000-4000-8000-000000000001",
+      "projectRevision": 1,
+      "sha256": "c82afa9a7541658c41df3dce4649794bd49437b13f72e5b2338979039b11af46"
+    },
+    "policy": {
+      "id": "idc-custom-basic-spells-policy",
+      "revision": 1,
+      "sha256": "1052fe0db46e354757602b7817d5cddb7b3350636e66e6552a8ef01cc8c9efbb"
+    },
+    "revision": 1,
+    "decks": {
+      "a": [
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "definitionSha256": "c3386325df0f0f9f2acb57fc9e7738faf14ed4a7e546269202667fc35795bfb1",
+          "bindingSha256": "cbc645f34460e61292edf1bced4664e01ffe9bd0c8c32deff17b10ed084a6bca"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000002",
+          "revision": 1,
+          "definitionSha256": "ada9f176742ac79ac6d4417d668d62abb7758090ce60d8689fc77caa7334c1c6",
+          "bindingSha256": "d705cbf952059e6d6322f2a47682b81083141e1959b86fb11c185c8d01506de5"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000003",
+          "revision": 1,
+          "definitionSha256": "b16550ffe611a9fa277394cc9f6b9b88d6aaf8bb4581d647669a9cdd6519f1a4",
+          "bindingSha256": "36f2059dae6c3e81d4643d97226aec633c8837ce26dd33b9e4141b67e2f776b9"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000004",
+          "revision": 1,
+          "definitionSha256": "3c488c28e369cd3caba2cf199f332ba9a826ed299000667ec3c130f9a726a456",
+          "bindingSha256": "adf18004f1b525a71d0c278f6979a4823577efd322a2fc75f42b102107081312"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000005",
+          "revision": 1,
+          "definitionSha256": "e26b942d0f79babc148571613711c10e5a7f805170f12ed5419b88dba7dd242d",
+          "bindingSha256": "034746f4be5623b2630e1d89a997cad7179f6f679d23050ef06de6ee2f64f5da"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000006",
+          "revision": 1,
+          "definitionSha256": "6c97267fa7b48da1206e51a5fd7478cdbc81b368dc6f7604971aaa0ba260f626",
+          "bindingSha256": "594e67cda1058e2996ab8bc32d37fd765cd58b281b1ccb0504dbcbbb6fda1571"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000007",
+          "revision": 1,
+          "definitionSha256": "05b60085c0c3c6a34867783ef0a0a0f8108662e85b6547abe8ab927c5837cbc8",
+          "bindingSha256": "d06722726fab87c5c2a294f7205ec342df19a98c24a2847a9422b7c6f4733f37"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000008",
+          "revision": 1,
+          "definitionSha256": "70855b0cd8846e40acfc1b15c606bda1768f0f0a91807c036b48127d75857f79",
+          "bindingSha256": "3eeb5b98322c311b75ae830c79074816589447e353c8942e190818f3390f0e8c"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000009",
+          "revision": 1,
+          "definitionSha256": "00b0d64ff7c4f95129d2243c77afa32d86705de1b0cba991d411572f80a38400",
+          "bindingSha256": "78109267e1593b0a208cb8d9025a6e2684c7a3fb846d29d5a0722250563cde54"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000010",
+          "revision": 1,
+          "definitionSha256": "ff6b9ca606fa8865eb7be1aa6e2fd267666735ea1b3965f26e4e49bec011f44d",
+          "bindingSha256": "8c66561cba9e251e216dc81051511476999647ea846ceffb29f8a3035cbc7517"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000011",
+          "revision": 1,
+          "definitionSha256": "3798e36732c7351d54f62a83c06aaaff769a6dcaa20b1f88e02599bf54cd23ca",
+          "bindingSha256": "c0fb9a6b324666161208315b40ed1cf911a7ee1ac01e58abf5832584fea3c2da"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000012",
+          "revision": 1,
+          "definitionSha256": "8d6e533730128d2a9bd9a2670d6bdd56e94fe3cf876756a3cdd494e9314bce1c",
+          "bindingSha256": "17eb265d6b4ed95bb462bb22dbce6f52db1e0ef46cf2f23f2c1449768f15470d"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000013",
+          "revision": 1,
+          "definitionSha256": "e5b96227dfe317cf7a43fabc80104d498fed187167e23bfca31df35cba5bf981",
+          "bindingSha256": "c77d6cf357bc59e00d62897ce983530ec3a501afbb666e5391e2249e16001cf3"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000014",
+          "revision": 1,
+          "definitionSha256": "7f30419d39914914ead2ff68eef7698c8b7b1666340128c726d579db025af479",
+          "bindingSha256": "5cc8d4a82d45d303341c69d998a1fd340219e77e46cf64d0f1dae7a5a42ba156"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000015",
+          "revision": 1,
+          "definitionSha256": "172ac5dda732270e6f0f0db8fd9407a47260a69365e9cbcbc02e40af4db29da4",
+          "bindingSha256": "da266cc5395e146d371bf2927b09651959e4734a2f5df611c2d25f5deb3de1de"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000016",
+          "revision": 1,
+          "definitionSha256": "9a239a3915846758840a570a1edb881f6d785cca5e95f4d355d92bff74ed273d",
+          "bindingSha256": "0216455886a3926082ca2f63e43eafb855ebb6132459132c133ea4bf43ba6f52"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000017",
+          "revision": 1,
+          "definitionSha256": "373bfed0a16be83293e4801baa46939f37e39238aebb323a73c5c8fc3c84ce54",
+          "bindingSha256": "12b15e3d105ebfe25cce49cba4475c4b42c5bfca72638959f3c4f0f887196d81"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "definitionSha256": "c3386325df0f0f9f2acb57fc9e7738faf14ed4a7e546269202667fc35795bfb1",
+          "bindingSha256": "cbc645f34460e61292edf1bced4664e01ffe9bd0c8c32deff17b10ed084a6bca"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000002",
+          "revision": 1,
+          "definitionSha256": "ada9f176742ac79ac6d4417d668d62abb7758090ce60d8689fc77caa7334c1c6",
+          "bindingSha256": "d705cbf952059e6d6322f2a47682b81083141e1959b86fb11c185c8d01506de5"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000003",
+          "revision": 1,
+          "definitionSha256": "b16550ffe611a9fa277394cc9f6b9b88d6aaf8bb4581d647669a9cdd6519f1a4",
+          "bindingSha256": "36f2059dae6c3e81d4643d97226aec633c8837ce26dd33b9e4141b67e2f776b9"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000004",
+          "revision": 1,
+          "definitionSha256": "3c488c28e369cd3caba2cf199f332ba9a826ed299000667ec3c130f9a726a456",
+          "bindingSha256": "adf18004f1b525a71d0c278f6979a4823577efd322a2fc75f42b102107081312"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000005",
+          "revision": 1,
+          "definitionSha256": "e26b942d0f79babc148571613711c10e5a7f805170f12ed5419b88dba7dd242d",
+          "bindingSha256": "034746f4be5623b2630e1d89a997cad7179f6f679d23050ef06de6ee2f64f5da"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000006",
+          "revision": 1,
+          "definitionSha256": "6c97267fa7b48da1206e51a5fd7478cdbc81b368dc6f7604971aaa0ba260f626",
+          "bindingSha256": "594e67cda1058e2996ab8bc32d37fd765cd58b281b1ccb0504dbcbbb6fda1571"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000007",
+          "revision": 1,
+          "definitionSha256": "05b60085c0c3c6a34867783ef0a0a0f8108662e85b6547abe8ab927c5837cbc8",
+          "bindingSha256": "d06722726fab87c5c2a294f7205ec342df19a98c24a2847a9422b7c6f4733f37"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000008",
+          "revision": 1,
+          "definitionSha256": "70855b0cd8846e40acfc1b15c606bda1768f0f0a91807c036b48127d75857f79",
+          "bindingSha256": "3eeb5b98322c311b75ae830c79074816589447e353c8942e190818f3390f0e8c"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000009",
+          "revision": 1,
+          "definitionSha256": "00b0d64ff7c4f95129d2243c77afa32d86705de1b0cba991d411572f80a38400",
+          "bindingSha256": "78109267e1593b0a208cb8d9025a6e2684c7a3fb846d29d5a0722250563cde54"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000010",
+          "revision": 1,
+          "definitionSha256": "ff6b9ca606fa8865eb7be1aa6e2fd267666735ea1b3965f26e4e49bec011f44d",
+          "bindingSha256": "8c66561cba9e251e216dc81051511476999647ea846ceffb29f8a3035cbc7517"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000011",
+          "revision": 1,
+          "definitionSha256": "3798e36732c7351d54f62a83c06aaaff769a6dcaa20b1f88e02599bf54cd23ca",
+          "bindingSha256": "c0fb9a6b324666161208315b40ed1cf911a7ee1ac01e58abf5832584fea3c2da"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000012",
+          "revision": 1,
+          "definitionSha256": "8d6e533730128d2a9bd9a2670d6bdd56e94fe3cf876756a3cdd494e9314bce1c",
+          "bindingSha256": "17eb265d6b4ed95bb462bb22dbce6f52db1e0ef46cf2f23f2c1449768f15470d"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000013",
+          "revision": 1,
+          "definitionSha256": "e5b96227dfe317cf7a43fabc80104d498fed187167e23bfca31df35cba5bf981",
+          "bindingSha256": "c77d6cf357bc59e00d62897ce983530ec3a501afbb666e5391e2249e16001cf3"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000014",
+          "revision": 1,
+          "definitionSha256": "7f30419d39914914ead2ff68eef7698c8b7b1666340128c726d579db025af479",
+          "bindingSha256": "5cc8d4a82d45d303341c69d998a1fd340219e77e46cf64d0f1dae7a5a42ba156"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000015",
+          "revision": 1,
+          "definitionSha256": "172ac5dda732270e6f0f0db8fd9407a47260a69365e9cbcbc02e40af4db29da4",
+          "bindingSha256": "da266cc5395e146d371bf2927b09651959e4734a2f5df611c2d25f5deb3de1de"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000016",
+          "revision": 1,
+          "definitionSha256": "9a239a3915846758840a570a1edb881f6d785cca5e95f4d355d92bff74ed273d",
+          "bindingSha256": "0216455886a3926082ca2f63e43eafb855ebb6132459132c133ea4bf43ba6f52"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000017",
+          "revision": 1,
+          "definitionSha256": "373bfed0a16be83293e4801baa46939f37e39238aebb323a73c5c8fc3c84ce54",
+          "bindingSha256": "12b15e3d105ebfe25cce49cba4475c4b42c5bfca72638959f3c4f0f887196d81"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "definitionSha256": "c3386325df0f0f9f2acb57fc9e7738faf14ed4a7e546269202667fc35795bfb1",
+          "bindingSha256": "cbc645f34460e61292edf1bced4664e01ffe9bd0c8c32deff17b10ed084a6bca"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000002",
+          "revision": 1,
+          "definitionSha256": "ada9f176742ac79ac6d4417d668d62abb7758090ce60d8689fc77caa7334c1c6",
+          "bindingSha256": "d705cbf952059e6d6322f2a47682b81083141e1959b86fb11c185c8d01506de5"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000003",
+          "revision": 1,
+          "definitionSha256": "b16550ffe611a9fa277394cc9f6b9b88d6aaf8bb4581d647669a9cdd6519f1a4",
+          "bindingSha256": "36f2059dae6c3e81d4643d97226aec633c8837ce26dd33b9e4141b67e2f776b9"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000004",
+          "revision": 1,
+          "definitionSha256": "3c488c28e369cd3caba2cf199f332ba9a826ed299000667ec3c130f9a726a456",
+          "bindingSha256": "adf18004f1b525a71d0c278f6979a4823577efd322a2fc75f42b102107081312"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000005",
+          "revision": 1,
+          "definitionSha256": "e26b942d0f79babc148571613711c10e5a7f805170f12ed5419b88dba7dd242d",
+          "bindingSha256": "034746f4be5623b2630e1d89a997cad7179f6f679d23050ef06de6ee2f64f5da"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000006",
+          "revision": 1,
+          "definitionSha256": "6c97267fa7b48da1206e51a5fd7478cdbc81b368dc6f7604971aaa0ba260f626",
+          "bindingSha256": "594e67cda1058e2996ab8bc32d37fd765cd58b281b1ccb0504dbcbbb6fda1571"
+        }
+      ],
+      "b": [
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000006",
+          "revision": 1,
+          "definitionSha256": "6c97267fa7b48da1206e51a5fd7478cdbc81b368dc6f7604971aaa0ba260f626",
+          "bindingSha256": "594e67cda1058e2996ab8bc32d37fd765cd58b281b1ccb0504dbcbbb6fda1571"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000005",
+          "revision": 1,
+          "definitionSha256": "e26b942d0f79babc148571613711c10e5a7f805170f12ed5419b88dba7dd242d",
+          "bindingSha256": "034746f4be5623b2630e1d89a997cad7179f6f679d23050ef06de6ee2f64f5da"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000004",
+          "revision": 1,
+          "definitionSha256": "3c488c28e369cd3caba2cf199f332ba9a826ed299000667ec3c130f9a726a456",
+          "bindingSha256": "adf18004f1b525a71d0c278f6979a4823577efd322a2fc75f42b102107081312"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000003",
+          "revision": 1,
+          "definitionSha256": "b16550ffe611a9fa277394cc9f6b9b88d6aaf8bb4581d647669a9cdd6519f1a4",
+          "bindingSha256": "36f2059dae6c3e81d4643d97226aec633c8837ce26dd33b9e4141b67e2f776b9"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000002",
+          "revision": 1,
+          "definitionSha256": "ada9f176742ac79ac6d4417d668d62abb7758090ce60d8689fc77caa7334c1c6",
+          "bindingSha256": "d705cbf952059e6d6322f2a47682b81083141e1959b86fb11c185c8d01506de5"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "definitionSha256": "c3386325df0f0f9f2acb57fc9e7738faf14ed4a7e546269202667fc35795bfb1",
+          "bindingSha256": "cbc645f34460e61292edf1bced4664e01ffe9bd0c8c32deff17b10ed084a6bca"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000017",
+          "revision": 1,
+          "definitionSha256": "373bfed0a16be83293e4801baa46939f37e39238aebb323a73c5c8fc3c84ce54",
+          "bindingSha256": "12b15e3d105ebfe25cce49cba4475c4b42c5bfca72638959f3c4f0f887196d81"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000016",
+          "revision": 1,
+          "definitionSha256": "9a239a3915846758840a570a1edb881f6d785cca5e95f4d355d92bff74ed273d",
+          "bindingSha256": "0216455886a3926082ca2f63e43eafb855ebb6132459132c133ea4bf43ba6f52"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000015",
+          "revision": 1,
+          "definitionSha256": "172ac5dda732270e6f0f0db8fd9407a47260a69365e9cbcbc02e40af4db29da4",
+          "bindingSha256": "da266cc5395e146d371bf2927b09651959e4734a2f5df611c2d25f5deb3de1de"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000014",
+          "revision": 1,
+          "definitionSha256": "7f30419d39914914ead2ff68eef7698c8b7b1666340128c726d579db025af479",
+          "bindingSha256": "5cc8d4a82d45d303341c69d998a1fd340219e77e46cf64d0f1dae7a5a42ba156"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000013",
+          "revision": 1,
+          "definitionSha256": "e5b96227dfe317cf7a43fabc80104d498fed187167e23bfca31df35cba5bf981",
+          "bindingSha256": "c77d6cf357bc59e00d62897ce983530ec3a501afbb666e5391e2249e16001cf3"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000012",
+          "revision": 1,
+          "definitionSha256": "8d6e533730128d2a9bd9a2670d6bdd56e94fe3cf876756a3cdd494e9314bce1c",
+          "bindingSha256": "17eb265d6b4ed95bb462bb22dbce6f52db1e0ef46cf2f23f2c1449768f15470d"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000011",
+          "revision": 1,
+          "definitionSha256": "3798e36732c7351d54f62a83c06aaaff769a6dcaa20b1f88e02599bf54cd23ca",
+          "bindingSha256": "c0fb9a6b324666161208315b40ed1cf911a7ee1ac01e58abf5832584fea3c2da"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000010",
+          "revision": 1,
+          "definitionSha256": "ff6b9ca606fa8865eb7be1aa6e2fd267666735ea1b3965f26e4e49bec011f44d",
+          "bindingSha256": "8c66561cba9e251e216dc81051511476999647ea846ceffb29f8a3035cbc7517"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000009",
+          "revision": 1,
+          "definitionSha256": "00b0d64ff7c4f95129d2243c77afa32d86705de1b0cba991d411572f80a38400",
+          "bindingSha256": "78109267e1593b0a208cb8d9025a6e2684c7a3fb846d29d5a0722250563cde54"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000008",
+          "revision": 1,
+          "definitionSha256": "70855b0cd8846e40acfc1b15c606bda1768f0f0a91807c036b48127d75857f79",
+          "bindingSha256": "3eeb5b98322c311b75ae830c79074816589447e353c8942e190818f3390f0e8c"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000007",
+          "revision": 1,
+          "definitionSha256": "05b60085c0c3c6a34867783ef0a0a0f8108662e85b6547abe8ab927c5837cbc8",
+          "bindingSha256": "d06722726fab87c5c2a294f7205ec342df19a98c24a2847a9422b7c6f4733f37"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000006",
+          "revision": 1,
+          "definitionSha256": "6c97267fa7b48da1206e51a5fd7478cdbc81b368dc6f7604971aaa0ba260f626",
+          "bindingSha256": "594e67cda1058e2996ab8bc32d37fd765cd58b281b1ccb0504dbcbbb6fda1571"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000005",
+          "revision": 1,
+          "definitionSha256": "e26b942d0f79babc148571613711c10e5a7f805170f12ed5419b88dba7dd242d",
+          "bindingSha256": "034746f4be5623b2630e1d89a997cad7179f6f679d23050ef06de6ee2f64f5da"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000004",
+          "revision": 1,
+          "definitionSha256": "3c488c28e369cd3caba2cf199f332ba9a826ed299000667ec3c130f9a726a456",
+          "bindingSha256": "adf18004f1b525a71d0c278f6979a4823577efd322a2fc75f42b102107081312"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000003",
+          "revision": 1,
+          "definitionSha256": "b16550ffe611a9fa277394cc9f6b9b88d6aaf8bb4581d647669a9cdd6519f1a4",
+          "bindingSha256": "36f2059dae6c3e81d4643d97226aec633c8837ce26dd33b9e4141b67e2f776b9"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000002",
+          "revision": 1,
+          "definitionSha256": "ada9f176742ac79ac6d4417d668d62abb7758090ce60d8689fc77caa7334c1c6",
+          "bindingSha256": "d705cbf952059e6d6322f2a47682b81083141e1959b86fb11c185c8d01506de5"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "definitionSha256": "c3386325df0f0f9f2acb57fc9e7738faf14ed4a7e546269202667fc35795bfb1",
+          "bindingSha256": "cbc645f34460e61292edf1bced4664e01ffe9bd0c8c32deff17b10ed084a6bca"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000017",
+          "revision": 1,
+          "definitionSha256": "373bfed0a16be83293e4801baa46939f37e39238aebb323a73c5c8fc3c84ce54",
+          "bindingSha256": "12b15e3d105ebfe25cce49cba4475c4b42c5bfca72638959f3c4f0f887196d81"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000016",
+          "revision": 1,
+          "definitionSha256": "9a239a3915846758840a570a1edb881f6d785cca5e95f4d355d92bff74ed273d",
+          "bindingSha256": "0216455886a3926082ca2f63e43eafb855ebb6132459132c133ea4bf43ba6f52"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000015",
+          "revision": 1,
+          "definitionSha256": "172ac5dda732270e6f0f0db8fd9407a47260a69365e9cbcbc02e40af4db29da4",
+          "bindingSha256": "da266cc5395e146d371bf2927b09651959e4734a2f5df611c2d25f5deb3de1de"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000014",
+          "revision": 1,
+          "definitionSha256": "7f30419d39914914ead2ff68eef7698c8b7b1666340128c726d579db025af479",
+          "bindingSha256": "5cc8d4a82d45d303341c69d998a1fd340219e77e46cf64d0f1dae7a5a42ba156"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000013",
+          "revision": 1,
+          "definitionSha256": "e5b96227dfe317cf7a43fabc80104d498fed187167e23bfca31df35cba5bf981",
+          "bindingSha256": "c77d6cf357bc59e00d62897ce983530ec3a501afbb666e5391e2249e16001cf3"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000012",
+          "revision": 1,
+          "definitionSha256": "8d6e533730128d2a9bd9a2670d6bdd56e94fe3cf876756a3cdd494e9314bce1c",
+          "bindingSha256": "17eb265d6b4ed95bb462bb22dbce6f52db1e0ef46cf2f23f2c1449768f15470d"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000011",
+          "revision": 1,
+          "definitionSha256": "3798e36732c7351d54f62a83c06aaaff769a6dcaa20b1f88e02599bf54cd23ca",
+          "bindingSha256": "c0fb9a6b324666161208315b40ed1cf911a7ee1ac01e58abf5832584fea3c2da"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000010",
+          "revision": 1,
+          "definitionSha256": "ff6b9ca606fa8865eb7be1aa6e2fd267666735ea1b3965f26e4e49bec011f44d",
+          "bindingSha256": "8c66561cba9e251e216dc81051511476999647ea846ceffb29f8a3035cbc7517"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000009",
+          "revision": 1,
+          "definitionSha256": "00b0d64ff7c4f95129d2243c77afa32d86705de1b0cba991d411572f80a38400",
+          "bindingSha256": "78109267e1593b0a208cb8d9025a6e2684c7a3fb846d29d5a0722250563cde54"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000008",
+          "revision": 1,
+          "definitionSha256": "70855b0cd8846e40acfc1b15c606bda1768f0f0a91807c036b48127d75857f79",
+          "bindingSha256": "3eeb5b98322c311b75ae830c79074816589447e353c8942e190818f3390f0e8c"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000007",
+          "revision": 1,
+          "definitionSha256": "05b60085c0c3c6a34867783ef0a0a0f8108662e85b6547abe8ab927c5837cbc8",
+          "bindingSha256": "d06722726fab87c5c2a294f7205ec342df19a98c24a2847a9422b7c6f4733f37"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000006",
+          "revision": 1,
+          "definitionSha256": "6c97267fa7b48da1206e51a5fd7478cdbc81b368dc6f7604971aaa0ba260f626",
+          "bindingSha256": "594e67cda1058e2996ab8bc32d37fd765cd58b281b1ccb0504dbcbbb6fda1571"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000005",
+          "revision": 1,
+          "definitionSha256": "e26b942d0f79babc148571613711c10e5a7f805170f12ed5419b88dba7dd242d",
+          "bindingSha256": "034746f4be5623b2630e1d89a997cad7179f6f679d23050ef06de6ee2f64f5da"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000004",
+          "revision": 1,
+          "definitionSha256": "3c488c28e369cd3caba2cf199f332ba9a826ed299000667ec3c130f9a726a456",
+          "bindingSha256": "adf18004f1b525a71d0c278f6979a4823577efd322a2fc75f42b102107081312"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000003",
+          "revision": 1,
+          "definitionSha256": "b16550ffe611a9fa277394cc9f6b9b88d6aaf8bb4581d647669a9cdd6519f1a4",
+          "bindingSha256": "36f2059dae6c3e81d4643d97226aec633c8837ce26dd33b9e4141b67e2f776b9"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000002",
+          "revision": 1,
+          "definitionSha256": "ada9f176742ac79ac6d4417d668d62abb7758090ce60d8689fc77caa7334c1c6",
+          "bindingSha256": "d705cbf952059e6d6322f2a47682b81083141e1959b86fb11c185c8d01506de5"
+        },
+        {
+          "id": "custom:60000000-0000-4000-8000-000000000001",
+          "revision": 1,
+          "definitionSha256": "c3386325df0f0f9f2acb57fc9e7738faf14ed4a7e546269202667fc35795bfb1",
+          "bindingSha256": "cbc645f34460e61292edf1bced4664e01ffe9bd0c8c32deff17b10ed084a6bca"
+        }
+      ]
+    }
+  }
+}
