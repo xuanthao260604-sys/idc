@@ -108,7 +108,92 @@ không đổi registry hoặc deck đã pin của trận đang chơi.
 
 ## Kiểm chứng và điểm dừng
 
-Đang chốt regression và CI/artifact đúng source; chưa nghiệm thu U1c.3b.
+**U1c.3b đạt trong phạm vi thư viện và HTTP backend programmatic cho ba
+mẫu cố định. U1c.3c UI/editor và U1 tổng thể còn mở.**
+Code `488abb15d64e7d3384dd133025f0104360f656da` tại [CI 48987032569](https://github.com/xuanthao260604-sys/idc/actions/runs/48987032569), attempt 1.
+Ubuntu job `150672773977`, Windows job `150672773662` completed/success;
+đã đọc checkout SHA đúng source ở cả hai job. Local/Ubuntu/Windows đạt
+**7168/7168 test trong 82 file**, thêm 80 ca trong hai file:
+`tools/custom-template.test.ts` 71 và
+`tools/custom-template-backend.test.ts` 9. 80 suite cũ giữ nguyên số ca;
+typecheck, data/build, vanilla/mixed smoke đạt. Không sửa test/golden cũ.
+
+71 ca thư viện/engine gồm fork v1/ID mới/frozen draft, Save/reopen local
+clock, strict fields/template/passcode/review/status, immutable kind,
+retire/reuse, caller input copy, competing writer/lock/same-revision
+external edit/missing file, IO recovery, corrupt JSON/UTF-8/version/ID,
+BOM/overflow/size/reference; policy/capability/handler drift, source review/
+definition pin (kể cả checkout CRLF), generated text/descriptor/status và
+empty response maps; canonical/owned snapshot/hash drift khi giữ revision,
+asset metadata đổi binding dù compiled definition không đổi, stale deck/
+policy/v1 rejection và file preservation. Compiler asset metadata không
+được gọi là byte ảnh đã verify; lớp backend thực hiện việc đó.
+
+24 ca activation = A/B × Main1/Main2 × tay/same-turn Set × ba mẫu; kiểm
+hai Pass mới có hiệu ứng, đúng recipient/count/amount, cleanup nguồn một
+lần, quota không đổi, từ chối response speed 1 giữ state. Thêm draw Deck
+0/1/2 cho hai ghế, damage LP 1/799/800/801/8000, safe integer gain/concede,
+wrong actor/phase/injected cost/target/occupied slot, changed registry.
+Đây là fixture board/LP/deck trước hành trình, không gọi là new-game tự
+nhiên hoặc browser. Sau setup chỉ dùng lệnh engine; kiểm input/invariant
+và terminal theo các ca tương ứng.
+
+9 ca HTTP chạy server thật trên path Unicode: source SHA/fork draft chưa
+Save, v1 file và editor startup giữ nguyên khi có projects-v2, bundle ảnh
+thật/ảnh hỏng/import preview/export/no autosave, upload token/version,
+compile/catalogue và deck pins, concurrent/stale write/policy injection,
+external writer, source thay giữ revision/missing/corrupt/ảnh hỏng giữ
+trận, reopen sau restart, token/Origin/content/body/UUID guards và không
+serve UI hoặc `/api/custom/*`. Một ca tạo Deck chỉ chứa Spell tự tạo hợp lệ từ
+ba lớp template qua API rồi start game thật, chọn ghế A/B, chuyển phase,
+activate từ handle, hai Pass, private view và retry receipt. Không sửa
+board giữa ca HTTP đó; không tuyên bố kiểm đủ ba mẫu qua browser/HTTP
+hoặc mọi parity. Retry không đổi engine stateVersion/hiệu ứng; gameVersion
+nonce tương tác của backend có thể tăng như hợp đồng trên.
+
+Fixture `tools/fixtures/custom-template-portable.json` thực tế được Node
+trên Linux xuất từ store/compiler/deck v2, không tái sinh trên Windows.
+Cả Linux/Windows đọc project, policy/pool SHA và 80 pin, export khớp đúng
+UTF-8 JSON LF từ fixture. Pool SHA
+`c82afa9a7541658c41df3dce4649794bd49437b13f72e5b2338979039b11af46`,
+policy SHA
+`1052fe0db46e354757602b7817d5cddb7b3350636e66e6552a8ef01cc8c9efbb`.
+Fixture portable không có ảnh; PNG trong ca HTTP tái dùng fixture U1b
+có byte thật và được asset store kiểm, không bịa artwork người dùng.
+
+Artifact `windows-validation-48987032569-1`, ID `16622549628`;
+ZIP SHA-256 khớp metadata GitHub:
+`0a135b0fc6048bae64bc75b243d8c8ac44afeb2390197ac3bb9337a099794410`.
+Report `2026-12-12T14-43-35-382Z-6316/report.json`.
+Windows win32/x64, OS 10.0.26100, Node 24.19.0,
+npm 11.17.0, Edg/158.0.4370.61: **140/140 bước, 128/128 browser report**,
+runtimeExceptions=0. Đã đọc đủ 140 raw step log, đối chiếu JSON browser
+với report/count/platform/version/exception. Baseline U1c.2 code `94b1f9a`,
+artifact `windows-validation-48971840005-1` lưu từ chu kỳ trước, ZIP/hash
+khớp metadata đã lưu: 140 step ID/thứ tự và toàn bộ 128 bộ browser facts
+giữ nguyên khi bỏ riêng browserVersion, capabilities.log nguyên byte.
+Không thêm mode browser hoặc đổi timeout workflow. Các browser này kiểm
+official/editor/normal custom cũ, không là UI template v2 mới.
+
+Local Linux chạy full unit/HTTP/engine, typecheck/data/build/smoke; không
+chạy lại bộ 140 bước tổng hợp Linux hoặc thêm browser template. Không lấy
+số Windows điền thay Linux. Không lấy Windows CI thay Windows 11 desktop.
+Hash so `0917b23` xác nhận mọi code engine/protocol/UI/server/store v1,
+data/review/evidence, hình/frame/back, deck nguồn, test/golden cũ,
+package/lockfile/workflow/validator nguyên byte. Chỉ thêm module/fixture/
+test/tài liệu v2 và nối README/roadmap; không thêm hoặc nâng dependency.
+Official capability vẫn 112 định nghĩa/95 quái thường/17 hiệu ứng/13 scope;
+không cộng ba template custom hoặc fixture vào dữ liệu/hiệu ứng official.
+Commit chốt sau CI chỉ tài liệu [skip ci]; evidence code thuộc `488abb1`.
+
+Lúc phát triển đã sửa thứ tự key policy/revision của snapshot deck để
+CAS so disk không tạo conflict giả; helper test HTTP phân biệt preview
+deck với snapshot file có revision. Không sửa engine, review hoặc giảm
+assertion cũ. Bộ release chạy đủ 80 ca mới sau các chỉnh sửa; không dùng
+log targeted thất bại trước đó làm kết quả chốt.
+Dừng sau U1c.3b. Tiếp theo U1c.3c nối editor/fork/preview/game UI và hành
+trình browser ba mẫu, khoảng 0,5–1 ngày công; U1d audit và W1 Windows 11
+desktop còn mở. windows11DesktopVerified=false. Chưa đóng gói/bàn giao beta.
 
 Đây là backend API/engine, không phải kiểm UI template. Bộ browser hiện
 có vẫn là hồi quy official/editor và normal custom U1c.2. U1c.3c tiếp

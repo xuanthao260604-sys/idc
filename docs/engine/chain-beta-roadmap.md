@@ -258,3 +258,5 @@ thêm store/fork giữ v1, catalogue/gate/compiler/binding và deck/API riêng.
 Chỉ backend programmatic, chưa đưa ba mẫu vào UI hiện tại. Chốt 3b rồi
 dừng; 3c UI/editor/preview/game và browser còn khoảng 0,5–1 ngày công,
 rồi U1d audit và W1 Windows 11 desktop thực. Chưa đóng gói/bàn giao beta.
+
+U1c.3b đã nghiệm thu trên code `488abb1`, CI `48987032569`: **7168 test/82 file**, thêm 80 ca backend/engine, Windows giữ **140 bước/128 browser report** và 128 facts/capability cũ. Schema/fork/policy/binding/deck/API v2 đạt; chưa nối UI. Dừng sau 3b; tiếp theo 3c UI/kiểm chứng khoảng 0,5–1 ngày công, rồi U1d và W1. [Báo cáo U1c.3b](../editor/custom-template-backend.md) ghi source/artifact và giới hạn; chưa đóng gói/bàn giao beta.
