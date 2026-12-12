@@ -62,7 +62,8 @@ Hành trình browser riêng chạy CLI với thư mục tạm có tên Unicode,
 không dùng thư mục dữ liệu thật. Kiểm tạo/fork/sửa ba mẫu, Enter tạo lá,
 ảnh thật, bundle download/preview/cancel/apply, mất phản hồi project/deck,
 nháp mới hơn lần lưu, số lượng sai, discard cancel, hai viewport 1440/390,
-Set và kích hoạt cả ba mẫu qua UI/nhường quyền, đúng delta deck/LP và
+Set và kích hoạt cả ba mẫu ở cả hai ghế qua ít nhất ba lượt tự nhiên,
+UI/nhường quyền, đúng delta deck/LP và
 ẩn danh tính bài úp đối thủ. Sau đó kiểm snapshot trận và restart
 project/deck. Các fixture chỉ dùng tạo nguồn trước khi mở CLI; không sửa
 state trận để đạt kết quả. Full platform thêm hai bước và một report.

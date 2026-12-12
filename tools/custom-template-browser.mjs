@@ -71,8 +71,7 @@ async function settle() { for (let i = 0; await evaluate("view.timing.window!=='
     if (i > 25)
         throw Error('Game window stuck');
     const actor = await evaluate('view.timing.priorityPlayer');
-    if (!actor)
-        throw Error('Unexpected mandatory decision');
+    if (!actor){await seat(await evaluate('view.turn.activePlayer'));const d=await evaluate('view.decision');if(d?.kind!=='discard')throw Error('Unexpected mandatory decision');for(let j=0;j<d.min;j++)await tap('#decision-form input:not(:checked)');const v=await evaluate('view.stateVersion');await tap('#decision-form button[type="submit"]');await wait(`!busy&&view.stateVersion>${v}`);continue;}
     await seat(actor);
     const v = await evaluate('view.stateVersion');
     await click('pass');
@@ -255,19 +254,20 @@ try {
     assert.equal(await evaluate("document.getElementById('deck-builder').hidden"), true);
     await phase('standby');
     await phase('main1');
-    const seen = new Set();
+    const seen = {a:new Set(),b:new Set()}, complete=()=>seen.a.size===3&&seen.b.size===3;
     let setPlayed = false, turns = 0;
-    for (; turns < 10 && seen.size < 3; turns++) {
-        await seat(await evaluate('view.turn.activePlayer'));
-        for (let n = 0; n < 20 && seen.size < 3; n++) {
-            const hand = await evaluate('view.selfHand');
+    for (; turns < 12 && (!complete()||turns<2); turns++) {
+        const actor=await evaluate('view.turn.activePlayer');await seat(actor);
+        for (let n = 0; n < 20 && seen[actor].size < 3; n++) {
+            const hand = await evaluate('view.selfHand.map(c=>({handle:c.handle,id:c.definition.id,text:catalog.get(c.definition.id).text}))');
             if (!hand.length)
                 break;
             const before = await evaluate('({players:view.players.map(p=>({id:p.playerId,lp:p.lifePoints,deck:p.deckCount})),hand:view.selfHand.length,actor:view.viewerId})');
-            await tap('#hand button.card');
-            const effectText = await evaluate("document.getElementById('actions').textContent");
-            const selectedId = await evaluate('view.selfHand[0].definition.id');
-            const text = await evaluate(`catalog.get(${JSON.stringify(selectedId)})?.text`);
+            const kind=c=>c.text.startsWith('Rút 2')?'draw-two':c.text.startsWith('Gây 800')?'damage-800':'gain-1000';
+            const chosen=hand.find(c=>!seen[actor].has(kind(c)))??(hand.length>5?hand.find(c=>kind(c)!=='draw-two'):null)??hand[0];
+            await tap('#hand button.card[data-card-handle="'+chosen.handle+'"]');
+            const selectedId=chosen.id,text=chosen.text;
+
             {
                 await tap('#actions button', 'Úp bài');
                 let v = await evaluate('view.stateVersion');
@@ -291,30 +291,30 @@ try {
             if (text?.startsWith('Rút 2 lá.')) {
                 assert.equal(after.players.find(p => p.id === before.actor).deck, before.players.find(p => p.id === before.actor).deck - 2);
                 assert.equal(after.hand, before.hand + 1);
-                seen.add('draw-two');
+                seen[before.actor].add('draw-two');
             }
             else if (text?.startsWith('Gây 800')) {
                 const other = before.players.find(p => p.id !== before.actor);
                 assert.equal(after.players.find(p => p.id === other.id).lp, other.lp - 800);
-                seen.add('damage-800');
+                seen[before.actor].add('damage-800');
             }
             else if (text?.startsWith('Hồi 1000')) {
                 assert.equal(after.players.find(p => p.id === before.actor).lp, before.players.find(p => p.id === before.actor).lp + 1000);
-                seen.add('gain-1000');
+                seen[before.actor].add('gain-1000');
             }
             else
-                throw Error('Unknown generated spell ' + JSON.stringify({ selectedId, hand, text, effectText }));
-            if (seen.size === 3)
+                throw Error('Unknown generated spell ' + JSON.stringify({ selectedId, hand, text }));
+            if (seen[actor].size === 3)
                 break;
         }
-        if (seen.size < 3) {
+        if (!complete()||turns<2) {
             await phase('end');
             await phase('draw');
             await phase('standby');
             await phase('main1');
         }
     }
-    assert.equal(seen.size, 3);
+    assert.equal(complete(),true);assert.ok(await evaluate('view.turn.number>=3'));
     assert.equal(setPlayed, true);
     const frozen = await evaluate('({id:view.duelId,v:view.stateVersion})');
     await send('Page.navigate', { url: `http://127.0.0.1:${port}` });
@@ -351,7 +351,7 @@ try {
     const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true });
     await mkdir(join(projectRoot, 'artifacts'), { recursive: true });
     await writeFile(join(projectRoot, 'artifacts/template-workshop-preview.png'), Buffer.from(shot.data, 'base64'));
-    console.log(JSON.stringify({ platform: process.platform, browserVersion: version.product, mode: 'template-workshop', viewports: [1440, 390], bootstrapFailureRetry: true, forkPreviewWithFreshIds: true, v1SourceAndOfficialDecksUnchanged: true, authoringThreeClosedTemplates: true, keyboardEnterCreatesSpell: true, realImageAndGeneratedPreview: true, lostProjectResponseRecovered: true, newerEditsSurviveRecovery: true, bundleDownloadWithActualImage: true, importPreviewCancelAndApply: true, invalidDeckQuantityBlocked: true, lostDeckResponseRecovered: true, pinnedDeckDownload: true, deckImportCancelAndApplyReadOnlyUntilSave: true, nativeDiscardCancel: true, customCatalogOnly: true, resumePreservesLiveSnapshot: true, setAndActivateAllThreeViaUi: true, opponentSetIdentityHidden: true, drawTwoDeckDelta: 2, damageOpponentDelta: 800, gainActorDelta: 1000, allThreeResolvedThroughPasses: true, cliRestartReopensProjectAndPinnedDeck: true, runtimeExceptions: 0 }));
+    console.log(JSON.stringify({ platform: process.platform, browserVersion: version.product, mode: 'template-workshop', viewports: [1440, 390], bootstrapFailureRetry: true, forkPreviewWithFreshIds: true, v1SourceAndOfficialDecksUnchanged: true, authoringThreeClosedTemplates: true, keyboardEnterCreatesSpell: true, realImageAndGeneratedPreview: true, lostProjectResponseRecovered: true, newerEditsSurviveRecovery: true, bundleDownloadWithActualImage: true, importPreviewCancelAndApply: true, invalidDeckQuantityBlocked: true, lostDeckResponseRecovered: true, pinnedDeckDownload: true, deckImportCancelAndApplyReadOnlyUntilSave: true, nativeDiscardCancel: true, customCatalogOnly: true, resumePreservesLiveSnapshot: true, setAndActivateAllThreeViaUi: true, opponentSetIdentityHidden: true, drawTwoDeckDelta: 2, damageOpponentDelta: 800, gainActorDelta: 1000, allThreeResolvedThroughPasses: true,bothSeatsAllThreeTemplates:true,naturalAtLeastThreeTurns:true, cliRestartReopensProjectAndPinnedDeck: true, runtimeExceptions: 0 }));
 }
 catch (e) {
     try {
