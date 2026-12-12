@@ -111,3 +111,8 @@ Mất phản hồi sau rename cần đọc lại file, không suy ra save thất
 U1c.1 kiểm qua API thư viện, engine và adapter, không phải browser/UI
 custom gameplay. Bộ browser hiện có vẫn là regression game official và
 editor U1b. Chain C1–C4 giữ phạm vi đã đóng; U1c/U1d/W1 còn mở.
+
+Fixture `tools/fixtures/custom-normal-portable.json` chứa project Unicode
+và đúng file hai deck/80 pin đã xuất trên Linux; cả Linux và Windows phải
+khớp pool hash và export lại toàn nội dung đó, không tái sinh fixture trên
+Windows để tự cho khớp. Fixture chỉ gồm quái thường tự tạo cho kiểm thử.

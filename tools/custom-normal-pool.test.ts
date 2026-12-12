@@ -14,6 +14,7 @@ import type {EngineAction} from '../packages/engine/src/actions.js';
 import type {DuelState} from '../packages/protocol/src/duel.js';
 import {createRegistry} from '../packages/engine/src/registry.js';
 import {goat200508Format} from '../packages/card-data/src/formats/goat-2005-08-17.js';
+import portable from './fixtures/custom-normal-portable.json' with {type:'json'};
 
 const card=(n:number)=>({id:'custom:'+`00000000-0000-4000-8000-${String(n).padStart(12,'0')}`,origin:'custom' as const,kind:'normal-monster' as const,name:`Fixture riêng ${n}`,text:'Dữ liệu kiểm thử tự tạo, không phải bài official hoặc hiệu ứng.',attribute:'EARTH' as const,race:'Warrior',level:4,attack:1000+n,defense:500+n});
 async function setup(){const store=createCustomProjectStore();const saved=await store.replace(0,{title:'Pool thử riêng',cards:Array.from({length:14},(_,i)=>card(i+1)),assets:[]});if(!saved.ok)throw Error(saved.message);const project=saved.project,pool=createCustomNormalPool(project),ids=project.cards.map(c=>c.id),deck=[...ids,...ids,...ids].slice(0,40);return{store,project,pool,deck};}
@@ -60,6 +61,9 @@ describe('custom normal pool opt-in and snapshot pins',()=>{
  it('does not invent a modern 60-card maximum',async()=>{const {project}=await setup();const p={...project,cards:Array.from({length:21},(_,i)=>({...card(i+1),revision:1}))};const pool=createCustomNormalPool(p),ids=p.cards.map(c=>c.id);expect(pinCustomNormalDeck(pool,[...ids,...ids,...ids])).toHaveLength(63);});
 });
 describe('separate custom deck persistence',()=>{
+ it('imports the exact project/hash/pins exported on Linux and preserves its portable bytes',async()=>{
+  expect(portable.generatedOnPlatform).toBe('linux');const pool=createCustomNormalPool(portable.project),s=createCustomNormalDeckStore(pool);expect(pool.sha256).toBe(portable.deckFile.pool.sha256);expect((await s.importText(0,JSON.stringify(portable.deckFile))).ok).toBe(true);expect(JSON.parse(s.export())).toEqual(portable.deckFile);
+ });
  it('saves/reopens/imports with local revisions and leaves adjacent official data intact',async()=>{
   const {pool,deck}=await setup(),d=await folder();await writeFile(join(d,'a.json'),'official A');await writeFile(join(d,'b.json'),'official B');await writeFile(join(d,'custom-project.json'),'project sentinel');const s=createCustomNormalDeckStore(pool,d);
   expect(s.get().revision).toBe(0);expect(s.get().decks).toEqual({a:[],b:[]});expect(()=>s.export()).toThrow();expect(await readdir(d)).not.toContain('custom-decks.json');
