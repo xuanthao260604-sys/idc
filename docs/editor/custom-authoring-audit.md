@@ -47,6 +47,21 @@ UI/HTTP và file thật. Full platform thêm một browser step/report, dự
 kiến 144 bước/131 report; unit/HTTP cũ vẫn là 7177 test/84 file. Kết quả
 source cuối và artifact sẽ ghi khi kiểm đầy đủ đạt.
 
+## Bổ sung hồi quy quyết định cuối lượt
+
+Run Windows đầu `49817335526` trên `3dde65a` qua unit nhưng dừng ở
+journey template cũ khi End Phase có quyết định discard và timing window
+vẫn open, priorityPlayer=null. Helper settle cũ chỉ xét window khác open
+nên bỏ sót quyết định, rồi không tìm thấy nút sang lượt. Đây là thiếu
+thao tác trong harness; game đang yêu cầu bỏ bài đúng luật.
+
+Helper nay xét cả pending decision/priority null, chọn đúng ghế rồi bỏ
+bài qua form UI trước khi chuyển phase. Giữ nguyên assertion ba mẫu ở
+cả hai ghế qua ít nhất ba lượt; không sửa engine hoặc nới gate cũ.
+Audit mới thêm pool fixture riêng chỉ dùng mẫu rút 2 trước tạo trận:
+6 lá ban đầu, kích hoạt thành 7, quan sát discard min=1/window=open,
+xử lý qua UI về 6 rồi chuyển lượt 2. Không sửa state giữa trận.
+
 ## Checklist kết thúc U1d trong phạm vi U1
 
 | Gate U1d | Bằng chứng |

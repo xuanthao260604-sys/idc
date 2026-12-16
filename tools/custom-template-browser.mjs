@@ -67,7 +67,7 @@ async function tap(selector, text) { const point = await evaluate(`(async()=>{co
 async function seat(actor) { if (await evaluate(`view?.viewerId===${JSON.stringify(actor)}&&!document.getElementById('seat-dialog').open`))
     return; if (!await evaluate("document.getElementById('seat-dialog').open"))
     await click('switch'); await tap(`[data-seat="${actor}"]`); await wait(`!busy&&view?.viewerId===${JSON.stringify(actor)}&&!document.getElementById('seat-dialog').open`); }
-async function settle() { for (let i = 0; await evaluate("view.timing.window!=='open'&&!view.result"); i++) {
+async function settle() { for (let i = 0; await evaluate("!view.result&&(view.timing.window!=='open'||!view.timing.priorityPlayer||view.decision)"); i++) {
     if (i > 25)
         throw Error('Game window stuck');
     const actor = await evaluate('view.timing.priorityPlayer');
