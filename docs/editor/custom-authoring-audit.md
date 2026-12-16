@@ -43,9 +43,9 @@ mới sau khi server dừng; không coi đó là lưu/recover trận. Mọi ghi 
 ở hành trình đều có Save hoặc external writer chủ ý, không autosave.
 
 Không thêm unit test chỉ để lặp handler; regression bug được kiểm bằng
-UI/HTTP và file thật. Full platform thêm một browser step/report, dự
-kiến 144 bước/131 report; unit/HTTP cũ vẫn là 7177 test/84 file. Kết quả
-source cuối và artifact sẽ ghi khi kiểm đầy đủ đạt.
+UI/HTTP và file thật. Full platform thêm một browser step/report, đạt
+144 bước/131 report; unit/HTTP vẫn là 7177 test/84 file. Bằng chứng
+source cuối và artifact được chốt ở phần dưới.
 
 ## Bổ sung hồi quy quyết định cuối lượt
 
@@ -78,3 +78,46 @@ Nếu các gate trên đều đạt, U1d và U1 đóng trong phạm vi quái th�
 desktop thực (ước lượng 1–3 ngày công khi có môi trường), rồi B1 báo cáo.
 U2 thay toàn bộ nội dung bài/ảnh vẫn là mở rộng sau. Chưa đóng gói hoặc
 bàn giao beta khi chưa được yêu cầu.
+
+## Kết quả đã chốt
+
+Source `e1ae3ab38b1297ae808164a98ff76022ad822ea9`, [CI 49819707070](https://github.com/xuanthao260604-sys/idc/actions/runs/49819707070)
+Windows/Ubuntu đều completed/success, raw log hai job khớp commit.
+Local Linux, Ubuntu CI và Windows đều đạt **7177 test/84 file**; 84 suite
+cũ giữ nguyên số ca. Không tăng số unit test bằng ca lặp handler.
+Linux/Windows đạt **144/144 bước, 131/131 browser report**,
+runtimeExceptions=0. Product code `3dde65a` đã commit trước platform local; helper/fixture
+cuối áp dụng trước các bước browser liên quan local và commit sau đó. CI
+checkout toàn bộ source cuối ở trên.
+
+Đã đọc metadata, kiểm ZIP digest và parse tất cả log/report Windows.
+130 report baseline từ source `55247cf`, CI `49014098279` giữ facts
+khi bỏ riêng browserVersion; thứ tự 143 bước cũ giữ nguyên. Report audit
+mới khớp Linux/Windows khi bỏ platform/browserVersion; so chéo các report
+cũ còn bỏ tên browser Chromium/Microsoft Edge, không bỏ field hành vi.
+Capability log giữ nguyên byte.
+
+| Bằng chứng Windows | Giá trị |
+| --- | --- |
+| Artifact | `windows-validation-49819707070-1` |
+| Artifact ID | `17011904439` |
+| ZIP SHA-256 | `f2ab29d8a96874d090f5a922873f3ea5dd70eb1c0c5025b6839a2be9856f3926` |
+| Report trong ZIP | `2026-12-16T14-27-41-565Z-1644/report.json` |
+| Runtime | win32/x64, OS 10.0.26100, Node 24.19.0, npm 11.17.0 |
+| Browser | Edg/158.0.4370.61 |
+| Windows 11 desktop thực | `windows11DesktopVerified=false` |
+
+Inventory hash từ `809e110` xác nhận mọi file cũ ngoài editor v1, runner
+platform, helper template browser và phần README/roadmap nối thêm giữ nguyên. Engine, protocol,
+card data/review/evidence, ảnh/khung/mặt sau, store/policy/binding, mọi
+unit test/fixture cũ, lockfile và workflow giữ byte. Official vẫn 112 định
+nghĩa/95 quái thường/17 hiệu ứng/13 scope, nhập 95 verified/17 historical
+pending; không gán trạng thái dữ liệu custom thành verified hoặc cộng
+ba mẫu vào số hiệu ứng official.
+
+**U1d.2, U1d và U1 đã đạt trong phạm vi đã định ở checklist trên.**
+Các giới hạn normal-lobby restart/RAM, ảnh tĩnh và ba mẫu đóng vẫn giữ
+như tài liệu. Dừng sau báo cáo, chuyển mốc kế tiếp sang W1 kiểm Windows
+11 desktop thực, ước lượng 1–3 ngày công khi có môi trường, rồi B1 tổng
+hợp sẵn sàng beta. Cloud/CI không thay thế kiểm trực tiếp desktop.
+U2 thay toàn bộ nội dung riêng còn ở sau; chưa đóng gói/bàn giao beta.
