@@ -101,7 +101,8 @@
     "beta:browser-seven-tools-interactions": "npm run build && node tools/beta-browser-smoke.mjs --seven-tools-interactions=a && node tools/beta-browser-smoke.mjs --seven-tools-interactions=b",
     "editor": "npm run build && node dist/tools/editor.js",
     "custom": "npm run build && node dist/tools/custom-play.js",
-    "templates": "npm run build && node dist/tools/templates.js"
+    "templates": "npm run build && node dist/tools/templates.js",
+    "desktop:prepare": "npm run environment:check && npm run build && node dist/tools/desktop-prepare.js"
   },
   "devDependencies": {
     "@types/node": "24.19.2",

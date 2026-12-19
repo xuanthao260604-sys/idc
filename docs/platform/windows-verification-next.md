@@ -91,3 +91,12 @@ Không đưa node_modules, dist, cache, report cục bộ hoặc .env lên Git.
 
 Windows CI và Windows 11 desktop vẫn chưa đạt vì chưa chạy. CI Windows nếu đạt cũng
 không tự hoàn tất ca desktop Windows 11. Không thay mốc chưa xác minh thành hoàn tất.
+
+## W1 hiện tại sau U1
+
+Các số 267/18 bước phía trên là lịch sử. U1 đã chốt tại `1221a10` trên
+code `e1ae3ab`, CI `49819707070`: 7177 test/84 file, Linux/Windows
+144 bước/131 browser report. Windows 11 desktop vẫn chưa kiểm trực tiếp.
+Bắt đầu W1 bằng [bộ chuẩn bị workspace/dữ liệu cô lập](windows-desktop-kit.md):
+`npm run desktop:prepare`, mở workspace sinh ra và ghi các ca thủ công.
+Không dùng CI hoặc kết quả prepare thay cho kiểm desktop thật.
