@@ -13,12 +13,13 @@ lệnh báo lỗi; giữ các thay đổi local nếu git pull bị chặn.
 
 ```powershell
 node --version
-npm ci
-npm run desktop:prepare
+npm.cmd ci
+npm.cmd run desktop:prepare
 ```
 
 Hoặc Ctrl+Shift+P → Tasks: Run Task → **W1: prepare isolated desktop session**.
-Nếu cần cổng khác, chạy `npm run desktop:prepare -- --port-base 5400`.
+Trong PowerShell dùng npm.cmd như trên. Nếu cần cổng khác, chạy
+`npm.cmd run desktop:prepare -- --port-base 5400`.
 Mặc định là 5300–5303; không dừng ứng dụng khác để giải phóng cổng.
 
 Terminal in thư mục mới `artifacts/windows-desktop/<timestamp-UUID>/`:
@@ -54,7 +55,9 @@ trực tiếp; server cũng chạy CLI Node trực tiếp, không qua wrapper ki
 | W1: custom | http://127.0.0.1:5302 | cùng editor, pool/deck v1 |
 | W1: templates | http://127.0.0.1:5303 | cùng editor, project/deck v2 |
 
-Mở URL bằng Edge/Chrome trên desktop thật. Trong custom chọn project có
+Mở URL bằng Edge/Chrome trên desktop thật. Khi kiểm CRUD/import, tạo
+project mới để giữ fixture gốc cho các ca chơi. Nếu đã sửa fixture, cần
+chuẩn bị lại pool/deck theo UI trước khi chơi bản mới. Trong custom chọn project có
 nhãn **W1 fixture**, deck đã seed; trong templates chọn project W1 fixture,
 bấm Chuẩn bị deck để đọc file pin trước Bắt đầu trận. Ảnh fixture là ảnh
 kiểm thử nhỏ, dùng để kiểm pipeline; thử thêm PNG/JPEG/WebP cá nhân chỉ
@@ -95,3 +98,42 @@ Bộ tự động `npm run validate:platform` vẫn là hồi quy riêng. Có th
 trên máy Windows 11 và giữ report/log, nhưng các thao tác desktop ở trên
 vẫn cần ghi nhận thật. Mục này chỉ chuẩn bị W1.1; W1 chưa hoàn tất.
 Chưa đóng gói/bàn giao beta; U2 thay toàn bộ nội dung riêng còn ở sau.
+
+## Chốt W1.1 — chuẩn bị công cụ, chưa chạy desktop
+
+Source `b9c73460200c0fe86ce9308dd4a10e18eec1fec5`, [CI 50429252842](https://github.com/xuanthao260604-sys/idc/actions/runs/50429252842)
+Ubuntu/Windows đều success và raw log khớp source. **7181 test/85 file**
+đạt trên cả hai job, thêm 4 ca kit; 84 suite cũ giữ số ca. Windows đạt
+**144 bước/131 browser report**, runtimeExceptions=0. Đã đọc toàn bộ ZIP
+report/log và so 131 report baseline source `e1ae3ab`, CI `49819707070`:
+facts giữ nguyên khi bỏ riêng browserVersion; capability giống nguyên byte.
+Thứ tự và số bước platform không đổi. Không chạy lại full platform Linux
+trong chu kỳ này vì app/engine không đổi; unit đầy đủ dùng Ubuntu CI.
+
+Local Linux chạy typecheck/build, 4 ca kit và prepare thật. Workspace sinh
+ra đã được dùng khởi động cả 4 CLI từ cwd Unicode: các trang chính trả
+200, catalog beta có 112 loại, normal/template thấy fixture. Các process
+thử đã dừng; đó là automated smoke Linux, không phải thao tác desktop
+hay kiểm Ctrl+C Windows. observations.json không đổi sau smoke, toàn bộ
+14 ca vẫn not-run và windows11DesktopVerified=false.
+
+| Bằng chứng Windows CI | Giá trị |
+| --- | --- |
+| Artifact | `windows-validation-50429252842-1` |
+| ID | `17286157967` |
+| ZIP SHA-256 | `920e75c04b1089b1ab2365b95ecf7a479970e7fa40ade5a4b9d130abe1d0c7b4` |
+| Report | `2026-12-19T02-04-41-102Z-8448/report.json` |
+| Runtime | win32/x64, OS 10.0.26100, Node 24.19.0, npm 11.17.0 |
+| Browser hồi quy | Edg/159.0.4402.55 |
+| Desktop | `windows11DesktopVerified=false` |
+
+Hash từ `1221a10` xác nhận mọi file app/engine/protocol, data/review,
+ảnh/khung/mặt sau, store/policy, unit test/fixture cũ, lockfile và workflow
+giữ byte. package.json chỉ thêm một script; tài liệu lịch sử được nối
+thêm. Không đổi dữ liệu cá nhân hoặc ghi vào ổ đĩa Windows của người dùng.
+
+**W1.1 chuẩn bị đã xong; W1 thực thi desktop còn mở với 14 ca chưa chạy.**
+Dừng sau báo cáo. Khi có máy Windows 11, prepare trên chính máy đó và
+thu bằng chứng thao tác theo checklist; còn 1–3 ngày công dự kiến cho W1
+khi có môi trường, sau đó B1 báo cáo. Chưa đóng gói/bàn giao beta; U2
+thay nội dung riêng vẫn ở sau.

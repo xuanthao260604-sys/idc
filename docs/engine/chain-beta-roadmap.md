@@ -306,3 +306,17 @@ gate đã định. Dừng sau báo cáo này. Tiếp theo W1 Windows 11 desktop 
 (1–3 ngày công khi có môi trường), rồi B1 báo cáo sẵn sàng beta. CI không
 thay kiểm desktop; chưa đóng gói/bàn giao beta. U2 thay toàn bộ bài/hình
 bằng nội dung riêng vẫn là mở rộng sau, giữ catalog cũ.
+
+## W1.1 — công cụ chuẩn bị desktop
+
+[Bộ chuẩn bị W1.1](../platform/windows-desktop-kit.md), source `b9c7346`,
+[CI 50429252842](https://github.com/xuanthao260604-sys/idc/actions/runs/50429252842):
+7181 test/85 file trên Ubuntu/Windows; Windows 144 bước/131 browser
+report, giữ toàn bộ facts/capability cũ. Thêm workspace VS Code, dữ liệu
+thử cô lập và biểu mẫu 14 ca not-run; khởi động 4 CLI qua workspace đã
+được smoke trên Linux. App/engine/data/review/ảnh/store cũ không đổi.
+
+Dừng sau chuẩn bị. W1 chưa được kiểm trên Windows 11 desktop thật và
+chưa hoàn tất; còn thực thi 14 ca/thu bằng chứng trên máy Windows 11,
+ước lượng 1–3 ngày công khi có môi trường, rồi B1. Không coi CI hoặc
+prepare là desktop pass. Chưa đóng gói/bàn giao beta; U2 ở sau.
